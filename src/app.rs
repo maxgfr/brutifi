@@ -9,7 +9,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use iced::time;
-use iced::widget::{button, column, container, horizontal_rule, row, text};
+use iced::widget::{button, column, container, horizontal_rule, row};
 use iced::{Element, Length, Subscription, Task, Theme};
 use pcap::Device;
 
@@ -18,7 +18,7 @@ use crate::persistence::{
     PersistedCaptureState, PersistedCrackState, PersistedScanState, PersistedState,
 };
 use crate::screens::{CrackScreen, ScanCaptureScreen};
-use crate::theme::colors;
+use crate::theme::{colors, text};
 use crate::workers::{self, CaptureState, CrackState};
 
 /// Application screens

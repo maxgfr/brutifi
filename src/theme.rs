@@ -2,8 +2,19 @@
  * Custom theme for the WiFi Bruteforce application
  */
 
+use iced::widget::text::{IntoFragment, Shaping, Text};
 use iced::widget::{button, container};
 use iced::{Background, Border, Color, Theme};
+
+/// Text widget with advanced shaping enabled.
+///
+/// Iced defaults to `Shaping::Basic`, which does not perform font fallback.
+/// The default font (Fira Sans) has no CJK glyphs, so non-ASCII text such as
+/// Chinese Wi-Fi SSIDs renders as tofu boxes. Advanced shaping lets
+/// cosmic-text fall back to system fonts (e.g. PingFang SC on macOS).
+pub fn text<'a>(content: impl IntoFragment<'a>) -> Text<'a> {
+    Text::new(content).shaping(Shaping::Advanced)
+}
 
 /// Custom color palette
 pub mod colors {

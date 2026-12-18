@@ -6,13 +6,13 @@
  */
 
 use iced::widget::{
-    button, column, container, horizontal_rule, horizontal_space, pick_list, row, scrollable, text,
+    button, column, container, horizontal_rule, horizontal_space, pick_list, row, scrollable,
     Column,
 };
 use iced::{Element, Length, Theme};
 
 use crate::messages::Message;
-use crate::theme::{self, colors};
+use crate::theme::{self, colors, text};
 use brutifi::WifiNetwork;
 
 /// EAPOL message tracking
