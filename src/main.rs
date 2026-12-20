@@ -202,7 +202,7 @@ fn main() -> iced::Result {
     }
 
     // Print startup info
-    eprintln!("\nBrutyFi v{}", env!("CARGO_PKG_VERSION"));
+    eprintln!("\nBrutiFi v{}", env!("CARGO_PKG_VERSION"));
     eprintln!("================================\n");
 
     // macOS-specific guidance
@@ -222,8 +222,8 @@ fn main() -> iced::Result {
     iced::application("BrutiFi", BruteforceApp::update, BruteforceApp::view)
         .subscription(BruteforceApp::subscription)
         .theme(BruteforceApp::theme)
-        .window_size(Size::new(900.0, 700.0))
         .window(window::Settings {
+            size: Size::new(900.0, 700.0),
             icon: load_icon(),
             ..window::Settings::default()
         })
