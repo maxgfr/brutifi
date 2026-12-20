@@ -95,37 +95,31 @@ impl BruteforceApp {
     /// Handle handshake file selection
     pub fn handle_handshake_selected(&mut self, path: Option<PathBuf>) -> Task<Message> {
         if let Some(p) = path {
-            let path_str = p.display().to_string();
-            eprintln!("[DEBUG] Handshake file selected: {}", path_str);
-            self.crack_screen.handshake_path = path_str.clone();
-            self.add_crack_log(format!("📁 Handshake file: {}", path_str));
+            self.crack_screen.handshake_path = p.display().to_string();
+            self.add_crack_log("📁 Handshake file selected".to_string());
 
             // Extract SSID from the handshake file
             match brutifi::parse_cap_file(&p, None) {
                 Ok(handshake) => {
-                    self.crack_screen.ssid = handshake.ssid.clone();
-                    self.add_crack_log(format!("📡 Detected SSID: {}", handshake.ssid));
-                    eprintln!("[DEBUG] Extracted SSID from handshake: {}", handshake.ssid);
+                    self.crack_screen.ssid = handshake.ssid;
+                    self.add_crack_log("📡 SSID detected".to_string());
                 }
                 Err(e) => {
-                    eprintln!("[DEBUG] Failed to parse handshake file: {}", e);
                     self.add_crack_log(format!("⚠️ Could not extract SSID: {}", e));
                 }
             }
+            self.persist_state();
         }
-        self.persist_state();
         Task::none()
     }
 
     /// Handle wordlist file selection
     pub fn handle_wordlist_selected(&mut self, path: Option<PathBuf>) -> Task<Message> {
         if let Some(p) = path {
-            let path_str = p.display().to_string();
-            eprintln!("[DEBUG] Wordlist file selected: {}", path_str);
-            self.crack_screen.wordlist_path = path_str.clone();
-            self.add_crack_log(format!("📁 Wordlist file: {}", path_str));
+            self.crack_screen.wordlist_path = p.display().to_string();
+            self.add_crack_log("📁 Wordlist file selected".to_string());
+            self.persist_state();
         }
-        self.persist_state();
         Task::none()
     }
 

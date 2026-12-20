@@ -283,14 +283,6 @@ impl BruteforceApp {
         self.scan_capture_screen.packets_captured = state.capture.packets_captured;
         self.scan_capture_screen.last_saved_capture_path = state.capture.last_saved_capture_path;
 
-        if let Some(path) = self.scan_capture_screen.last_saved_capture_path.clone() {
-            if self.scan_capture_screen.log_messages.is_empty() {
-                self.scan_capture_screen
-                    .log_messages
-                    .push(format!("✅ Last saved capture: {}", path));
-            }
-        }
-
         if !state.crack.handshake_path.is_empty() {
             self.crack_screen.handshake_path = state.crack.handshake_path;
         }

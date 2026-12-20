@@ -49,12 +49,10 @@ impl BruteforceApp {
     /// Handle capture file selection
     pub fn handle_capture_file_selected(&mut self, path: Option<PathBuf>) -> Task<Message> {
         if let Some(path) = path {
-            let path_str = path.to_string_lossy().to_string();
-            eprintln!("[DEBUG] Capture file selected: {}", path_str);
-            self.scan_capture_screen.output_file = path_str.clone();
-            self.add_capture_log(format!("📁 Output file: {}", path_str));
+            self.scan_capture_screen.output_file = path.to_string_lossy().into_owned();
+            self.add_capture_log("📁 Output file selected".to_string());
+            self.persist_state();
         }
-        self.persist_state();
         Task::none()
     }
 
@@ -86,14 +84,14 @@ impl BruteforceApp {
                     self.scan_capture_screen.last_saved_capture_path =
                         Some(dest.display().to_string());
                     self.crack_screen.handshake_path = dest.display().to_string();
-                    self.add_capture_log(format!("✅ Capture saved to {}", dest.display()));
+                    self.add_capture_log("✅ Capture saved".to_string());
+                    self.persist_state();
                 }
             } else {
                 self.scan_capture_screen.error_message =
                     Some(format!("Capture file not found: {}", src.display()));
             }
         }
-        self.persist_state();
         Task::none()
     }
 
