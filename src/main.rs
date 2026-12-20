@@ -139,31 +139,13 @@ pub(crate) fn relaunch_as_user(envs: &[(&'static str, String)]) -> bool {
 fn setup_panic_handler() {
     let default_hook = panic::take_hook();
     panic::set_hook(Box::new(move |panic_info| {
-        // Log to stderr
-        eprintln!("\n");
-        eprintln!("Application Error");
-        eprintln!("=================");
-
-        if let Some(location) = panic_info.location() {
-            eprintln!(
-                "Location: {}:{}:{}",
-                location.file(),
-                location.line(),
-                location.column()
-            );
-        }
-
-        if let Some(message) = panic_info.payload().downcast_ref::<&str>() {
-            eprintln!("Message: {}", message);
-        } else if let Some(message) = panic_info.payload().downcast_ref::<String>() {
-            eprintln!("Message: {}", message);
-        }
-
-        eprintln!("\nPlease report this issue at:");
-        eprintln!("https://github.com/maxgfr/bruteforce-wifi/issues\n");
-
-        // Call default handler for stack trace
+        // The default hook already includes the location, message and optional backtrace.
         default_hook(panic_info);
+        eprintln!(
+            "\nBrutiFi v{} — report this issue at {}/issues",
+            env!("CARGO_PKG_VERSION"),
+            env!("CARGO_PKG_REPOSITORY")
+        );
     }));
 }
 
