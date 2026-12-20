@@ -7,12 +7,12 @@
  */
 
 use iced::widget::{
-    button, column, container, horizontal_space, pick_list, row, scrollable, text, text_input,
+    button, column, container, horizontal_space, pick_list, row, scrollable, text_input,
 };
 use iced::{Element, Length};
 
 use crate::messages::Message;
-use crate::theme::{self, colors};
+use crate::theme::{self, colors, text};
 use serde::{Deserialize, Serialize};
 
 /// Cracking engine selection
