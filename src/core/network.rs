@@ -791,11 +791,7 @@ pub fn capture_traffic(options: CaptureOptions) -> Result<Option<String>> {
 
                 if packets_count % 50 == 0 {
                     let elapsed = start.elapsed().as_secs();
-                    let rate = if elapsed > 0 {
-                        packets_count / elapsed
-                    } else {
-                        0
-                    };
+                    let rate = u64::checked_div(packets_count, elapsed).unwrap_or(0);
                     print!(
                         "\r📦 Packets: {} | Rate: {}/s | M1s: {} | Elapsed: {}s   ",
                         packets_count,
@@ -1131,7 +1127,7 @@ fn detect_all_channels_for_ssid(ssid: &str) -> Vec<NetworkInfo> {
         // Return results found by swift
         if !results.is_empty() {
             // Sort by RSSI
-            results.sort_by(|a, b| b.rssi.cmp(&a.rssi));
+            results.sort_by_key(|network| std::cmp::Reverse(network.rssi));
             // Log
             for net in &results {
                 println!(
