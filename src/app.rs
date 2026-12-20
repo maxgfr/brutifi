@@ -13,8 +13,8 @@ use pcap::Device;
 
 use crate::messages::Message;
 use crate::persistence::{
-    load_persisted_state, save_persisted_state, PersistedCaptureState, PersistedCrackState,
-    PersistedScanState, PersistedState,
+    PersistedCaptureState, PersistedCrackState, PersistedScanState, PersistedState, StateStore,
+    STATE_VERSION,
 };
 use crate::screens::{CrackScreen, ScanCaptureScreen};
 use crate::theme::{colors, text};
@@ -30,6 +30,7 @@ pub enum Screen {
 
 /// Main application state
 pub struct BruteforceApp {
+    state_store: Option<StateStore>,
     pub(crate) screen: Screen,
     pub(crate) scan_capture_screen: ScanCaptureScreen,
     pub(crate) crack_screen: CrackScreen,
@@ -48,6 +49,7 @@ impl BruteforceApp {
         let selected_interface = choose_default_interface(&interface_list);
 
         let mut app = Self {
+            state_store: None,
             screen: Screen::ScanCapture,
             scan_capture_screen: ScanCaptureScreen {
                 interface_list,
@@ -62,9 +64,13 @@ impl BruteforceApp {
             crack_progress_rx: None,
         };
 
-        match load_persisted_state() {
-            Ok(Some(persisted)) => app.apply_persisted_state(persisted),
-            Ok(None) => {}
+        match StateStore::open() {
+            Ok((store, state)) => {
+                app.state_store = Some(store);
+                if let Some(persisted) = state {
+                    app.apply_persisted_state(persisted);
+                }
+            }
             Err(err) => eprintln!("[WARN] Failed to load state: {}", err),
         }
 
@@ -231,6 +237,19 @@ impl BruteforceApp {
         if let Some(warning) = root_warning {
             main_col = main_col.push(warning);
         }
+        let storage_warning = match &self.state_store {
+            None => {
+                Some("Could not load preferences. Autosave is off to protect the existing file.")
+            }
+            Some(store) if store.save_failed => {
+                Some("Could not save preferences. Changes may be lost on exit.")
+            }
+            Some(_) => None,
+        };
+        if let Some(warning) = storage_warning {
+            main_col = main_col
+                .push(container(text(warning).size(12).color(colors::WARNING)).padding([6, 15]));
+        }
         main_col = main_col.push(content);
 
         main_col.into()
@@ -292,9 +311,12 @@ impl BruteforceApp {
         }
     }
 
-    pub(crate) fn persist_state(&self) {
+    pub(crate) fn persist_state(&mut self) {
+        let Some(store) = &mut self.state_store else {
+            return;
+        };
         let state = PersistedState {
-            version: 1,
+            version: STATE_VERSION,
             scan: PersistedScanState {
                 networks: self.scan_capture_screen.networks.clone(),
                 selected_network: self.scan_capture_screen.selected_network,
@@ -319,7 +341,7 @@ impl BruteforceApp {
             },
         };
 
-        if let Err(err) = save_persisted_state(&state) {
+        if let Err(err) = store.save(&state) {
             eprintln!("[WARN] Failed to save state: {}", err);
         }
     }
