@@ -4,8 +4,6 @@
  * Manages the application state machine and handles all messages.
  */
 
-use std::fs;
-use std::path::PathBuf;
 use std::sync::Arc;
 
 use iced::time;
@@ -15,7 +13,8 @@ use pcap::Device;
 
 use crate::messages::Message;
 use crate::persistence::{
-    PersistedCaptureState, PersistedCrackState, PersistedScanState, PersistedState,
+    load_persisted_state, save_persisted_state, PersistedCaptureState, PersistedCrackState,
+    PersistedScanState, PersistedState,
 };
 use crate::screens::{CrackScreen, ScanCaptureScreen};
 use crate::theme::{colors, text};
@@ -63,8 +62,10 @@ impl BruteforceApp {
             crack_progress_rx: None,
         };
 
-        if let Some(persisted) = load_persisted_state() {
-            app.apply_persisted_state(persisted);
+        match load_persisted_state() {
+            Ok(Some(persisted)) => app.apply_persisted_state(persisted),
+            Ok(None) => {}
+            Err(err) => eprintln!("[WARN] Failed to load state: {}", err),
         }
 
         if let Ok(screen) = std::env::var("BRUTIFI_START_SCREEN") {
@@ -367,32 +368,6 @@ fn choose_default_interface(interfaces: &[String]) -> String {
         .first()
         .cloned()
         .unwrap_or_else(|| "en0".to_string())
-}
-
-fn state_file_path() -> Option<PathBuf> {
-    let home = std::env::var("HOME").ok()?;
-    if home.is_empty() {
-        return None;
-    }
-    let dir = PathBuf::from(home).join(".brutifi");
-    if fs::create_dir_all(&dir).is_err() {
-        return None;
-    }
-    Some(dir.join("state.json"))
-}
-
-fn load_persisted_state() -> Option<PersistedState> {
-    let path = state_file_path()?;
-    let data = fs::read_to_string(path).ok()?;
-    serde_json::from_str(&data).ok()
-}
-
-fn save_persisted_state(state: &PersistedState) -> std::io::Result<()> {
-    if let Some(path) = state_file_path() {
-        let data = serde_json::to_string_pretty(state).unwrap_or_default();
-        fs::write(path, data)?;
-    }
-    Ok(())
 }
 
 /// Navigation button helper

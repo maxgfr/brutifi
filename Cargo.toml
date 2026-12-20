@@ -32,6 +32,7 @@ digest = { version = "0.10", default-features = false }
 pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
+tempfile = "3"
 
 # PCAP file parsing
 ctrlc = "3.5.1"
