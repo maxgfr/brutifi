@@ -50,7 +50,6 @@ impl std::fmt::Display for CrackMethod {
 }
 
 /// Crack screen state
-#[derive(Debug)]
 pub struct CrackScreen {
     pub handshake_path: String,
     pub ssid: String,

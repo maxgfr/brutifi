@@ -29,7 +29,7 @@ pub enum CaptureProgress {
 }
 
 /// Crack progress from background worker
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub enum CrackProgress {
     Started { total: u64 },
     Progress { current: u64, total: u64, rate: f64 },
@@ -37,6 +37,20 @@ pub enum CrackProgress {
     Found(String),
     NotFound,
     Error(String),
+}
+
+// Iced may format messages for diagnostics. Keep result and log payloads private.
+impl std::fmt::Debug for CrackProgress {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(match self {
+            Self::Started { .. } => "Started",
+            Self::Progress { .. } => "Progress",
+            Self::Log(_) => "Log",
+            Self::Found(_) => "Found",
+            Self::NotFound => "NotFound",
+            Self::Error(_) => "Error",
+        })
+    }
 }
 
 /// Capture state for controlling the capture process
@@ -428,13 +442,7 @@ pub async fn crack_hashcat_async(
     .await;
 
     match result {
-        Ok(HashcatResult::Found(password)) => {
-            let _ = progress_tx.send(CrackProgress::Log(format!(
-                "✅ Password found: {}",
-                password
-            )));
-            CrackProgress::Found(password)
-        }
+        Ok(HashcatResult::Found(password)) => CrackProgress::Found(password),
         Ok(HashcatResult::NotFound) => {
             let _ = progress_tx.send(CrackProgress::Log(
                 "Password not found in search space".to_string(),

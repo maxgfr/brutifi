@@ -56,3 +56,21 @@ pub enum Message {
     // General
     Tick,
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn progress_diagnostics_exclude_private_data() {
+        let secret = "private-test-value";
+        for progress in [
+            CrackProgress::Found(secret.into()),
+            CrackProgress::Log(secret.into()),
+            CrackProgress::Error(secret.into()),
+        ] {
+            let message = Message::CrackProgress(progress);
+            assert!(!format!("{message:?}").contains(secret));
+        }
+    }
+}

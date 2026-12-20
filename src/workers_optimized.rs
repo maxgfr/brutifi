@@ -170,7 +170,6 @@ fn crack_wordlist_blocking(
     // Check result
     if found_flag.load(Ordering::Acquire) {
         if let Some(password) = found_password.lock().clone() {
-            let _ = progress_tx.send(CrackProgress::Log(format!("Password found: {}", password)));
             return CrackProgress::Found(password);
         }
     }
@@ -339,7 +338,6 @@ fn crack_numeric_blocking(
     // Check result
     if found_flag.load(Ordering::Acquire) {
         if let Some(password) = found_password.lock().clone() {
-            let _ = progress_tx.send(CrackProgress::Log(format!("Password found: {}", password)));
             return CrackProgress::Found(password);
         }
     }

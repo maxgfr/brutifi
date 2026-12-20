@@ -340,7 +340,7 @@ impl BruteforceApp {
             }
             CrackProgress::Found(password) => {
                 self.drain_crack_logs();
-                self.add_crack_log(format!("✅ Password found: {}", password));
+                self.add_crack_log("✅ Password found".to_string());
                 self.crack_screen.found_password = Some(password);
                 self.crack_screen.status_message = "Password found!".to_string();
                 self.crack_screen.progress = 1.0;
