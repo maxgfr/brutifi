@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.1](https://github.com/maxgfr/brutifi/compare/v2.0.0...v2.0.1) (2026-12-20)
+
+
+### 🐛 Bug Fixes
+
+* enable font fallback so non-ASCII SSIDs render correctly ([bff1635](https://github.com/maxgfr/brutifi/commit/bff163583593966b459381278c9d653938c8eeb5))
+
 ## [2.0.0](https://github.com/maxgfr/brutifi/compare/v1.14.2...v2.0.0) (2026-01-30)
 
 
