@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.2](https://github.com/maxgfr/brutifi/compare/v2.0.1...v2.0.2) (2026-12-21)
+
+
+### 🐛 Bug Fixes
+
+* keep file selections private and skip autosave on cancellation ([059da3a](https://github.com/maxgfr/brutifi/commit/059da3a65f09f7dd9082d865ffb4b39812247794))
+* keep passwords out of activity logs and debug messages ([b6605cc](https://github.com/maxgfr/brutifi/commit/b6605ccd1fcf07a2d0c57878e99ca644fc7a1f85))
+* preserve unreadable or incompatible preferences and show save failures ([2e841ae](https://github.com/maxgfr/brutifi/commit/2e841ae724e398a07b2210069e260742ab2b83c8))
+* replace preferences atomically and report storage errors ([8365c12](https://github.com/maxgfr/brutifi/commit/8365c129d2fb7c971975fe8221273a4f5f882265))
+* report panics once with the current project URL and version ([eaab251](https://github.com/maxgfr/brutifi/commit/eaab2512f6cac46d5cfae558e743604aa305fcc8))
+* retain the intended 900 by 700 window size when setting the icon ([464b062](https://github.com/maxgfr/brutifi/commit/464b06294213dd36302d9f580b7fa0ac60db13c2))
+
 ## [2.0.1](https://github.com/maxgfr/brutifi/compare/v2.0.0...v2.0.1) (2026-12-20)
 
 
