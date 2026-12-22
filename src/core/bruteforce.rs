@@ -53,6 +53,21 @@ impl OfflineBruteForcer {
     fn test_password_bytes(&self, password: &[u8]) -> bool {
         self.attempts.fetch_add(1, Ordering::Relaxed);
 
+        // A clientless PMKID capture has no 4-way-handshake MIC (mic/eapol_frame
+        // are empty), so verify against the PMKID instead of the EAPOL MIC.
+        // Without this, verify_password_bytes short-circuits on the empty MIC and
+        // reports every candidate — including the correct one — as wrong, so the
+        // native engine could never crack a PMKID capture.
+        if let Some(pmkid) = self.handshake.pmkid.as_ref() {
+            return crypto::verify_pmkid_bytes(
+                password,
+                self.handshake.ssid.as_bytes(),
+                &self.handshake.ap_mac,
+                &self.handshake.client_mac,
+                pmkid,
+            );
+        }
+
         crypto::verify_password_bytes(
             password,
             self.handshake.ssid.as_bytes(),
@@ -163,5 +178,40 @@ impl OfflineBruteForcer {
     /// Get current attempt count
     pub fn attempts(&self) -> u64 {
         self.attempts.load(Ordering::Relaxed)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Regression: the native CPU engine must crack a clientless PMKID capture.
+    /// A PMKID-only handshake carries an empty MIC/EAPOL frame, which the MIC
+    /// path rejects outright, so before the PMKID branch this returned NotFound
+    /// even for the correct passphrase. Vector cross-checked with an independent
+    /// reference (Python hashlib/hmac): passphrase "hashcat!", SSID
+    /// "hashcat-essid", AP 46:04:ba:73:4d:4e, STA 89:ac:f0:e7:61:f4.
+    #[test]
+    fn native_engine_cracks_pmkid_capture() {
+        let handshake = Handshake {
+            ssid: "hashcat-essid".to_string(),
+            ap_mac: [0x46, 0x04, 0xba, 0x73, 0x4d, 0x4e],
+            client_mac: [0x89, 0xac, 0xf0, 0xe7, 0x61, 0xf4],
+            anonce: [0u8; 32],
+            snonce: [0u8; 32],
+            mic: vec![],
+            eapol_frame: vec![],
+            key_version: 2,
+            pmkid: Some([
+                0x9b, 0x66, 0x27, 0x0d, 0x6f, 0x81, 0x67, 0x7e, 0xd8, 0xae, 0x99, 0x70, 0x98, 0x6d,
+                0x58, 0x22,
+            ]),
+        };
+
+        let forcer = OfflineBruteForcer::new(handshake, 1).expect("create bruteforcer");
+        let result = forcer
+            .crack_wordlist(vec!["wrongpass".to_string(), "hashcat!".to_string()])
+            .expect("crack runs");
+        assert_eq!(result.as_deref(), Some("hashcat!"));
     }
 }

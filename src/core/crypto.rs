@@ -29,6 +29,9 @@ type Aes128Cmac = Cmac<Aes128>;
 /// Constant for PRF expansion
 const PRF_LABEL: &[u8] = b"Pairwise key expansion";
 
+/// RSN PMKID label (IEEE 802.11i): PMKID = HMAC-SHA1-128(PMK, "PMK Name" || AA || SPA)
+const PMKID_LABEL: &[u8] = b"PMK Name";
+
 /// WPA2 PBKDF2 iteration count (IEEE 802.11i standard)
 const PBKDF2_ITERATIONS: u32 = 4096;
 
@@ -269,9 +272,52 @@ pub fn verify_password_bytes(
     diff == 0
 }
 
+/// Calculate the RSN PMKID from a PMK and the AP/STA MAC addresses.
+///
+/// `PMKID = truncate-128(HMAC-SHA1(PMK, "PMK Name" || AP_MAC || STA_MAC))`
+/// (IEEE 802.11i / RSN). Used by the clientless PMKID attack.
+#[inline]
+pub fn calculate_pmkid(pmk: &[u8; 32], ap_mac: &[u8; 6], client_mac: &[u8; 6]) -> [u8; 16] {
+    let mut mac = HmacSha1::new_from_slice(pmk).expect("HMAC key");
+    mac.update(PMKID_LABEL);
+    mac.update(ap_mac);
+    mac.update(client_mac);
+    let tag = mac.finalize().into_bytes();
+    let mut out = [0u8; 16];
+    out.copy_from_slice(&tag[..16]);
+    out
+}
+
+/// Verify a candidate passphrase against a captured PMKID (clientless attack).
+///
+/// Mirrors [`verify_password_bytes`] for the PMKID path: a PMKID-only capture
+/// carries no 4-way-handshake MIC, so the EAPOL-MIC check cannot be used.
+/// Derive the WPA2 PMK (PBKDF2-HMAC-SHA1), compute the PMKID and compare it to
+/// the captured one in constant time.
+#[inline]
+pub fn verify_pmkid_bytes(
+    password: &[u8],
+    ssid: &[u8],
+    ap_mac: &[u8; 6],
+    client_mac: &[u8; 6],
+    captured_pmkid: &[u8; 16],
+) -> bool {
+    let pmk = calculate_pmk_bytes(password, ssid);
+    let pmkid = calculate_pmkid(&pmk, ap_mac, client_mac);
+    let mut diff = 0u8;
+    for i in 0..16 {
+        diff |= pmkid[i] ^ captured_pmkid[i];
+    }
+    diff == 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn to_hex(bytes: &[u8]) -> String {
+        bytes.iter().map(|b| format!("{:02x}", b)).collect()
+    }
 
     #[test]
     fn test_pmk_calculation() {
@@ -282,6 +328,51 @@ mod tests {
 
         let pmk2 = calculate_pmk(passphrase, ssid);
         assert_eq!(pmk, pmk2);
+    }
+
+    /// PMK derivation against the canonical IEEE 802.11i-2004 test vectors
+    /// (PBKDF2-HMAC-SHA1, 4096 iterations, 32-byte output). These are the
+    /// reference values published in the standard's test suite.
+    #[test]
+    fn test_pmk_published_vectors() {
+        assert_eq!(
+            to_hex(&calculate_pmk("password", "IEEE")),
+            "f42c6fc52df0ebef9ebb4b90b38a5f902e83fe1b135a70e23aed762e9710a12e"
+        );
+        assert_eq!(
+            to_hex(&calculate_pmk("ThisIsAPassword", "ThisIsASSID")),
+            "0dc0d6eb90555ed6419756b9a15ec3e3209b63df707dd508d14581f8982721af"
+        );
+    }
+
+    /// PMKID derivation for a WPA2-PSK network, cross-checked against an
+    /// independent reference (Python `hashlib.pbkdf2_hmac` + `hmac`):
+    /// passphrase "hashcat!", SSID "hashcat-essid",
+    /// AP 46:04:ba:73:4d:4e, STA 89:ac:f0:e7:61:f4.
+    #[test]
+    fn test_pmkid_vector() {
+        let ap_mac = [0x46, 0x04, 0xba, 0x73, 0x4d, 0x4e];
+        let client_mac = [0x89, 0xac, 0xf0, 0xe7, 0x61, 0xf4];
+        let pmk = calculate_pmk_bytes(b"hashcat!", b"hashcat-essid");
+        let pmkid = calculate_pmkid(&pmk, &ap_mac, &client_mac);
+        assert_eq!(to_hex(&pmkid), "9b66270d6f81677ed8ae9970986d5822");
+
+        // verify_pmkid_bytes accepts the right passphrase and rejects a wrong one.
+        let captured = pmkid;
+        assert!(verify_pmkid_bytes(
+            b"hashcat!",
+            b"hashcat-essid",
+            &ap_mac,
+            &client_mac,
+            &captured
+        ));
+        assert!(!verify_pmkid_bytes(
+            b"wrongpass",
+            b"hashcat-essid",
+            &ap_mac,
+            &client_mac,
+            &captured
+        ));
     }
 
     #[test]
