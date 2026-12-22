@@ -150,20 +150,6 @@ pub async fn capture_async(
     let interface = params.interface.clone();
     let ssid = params.ssid.clone();
 
-    if std::path::Path::new(&output_file).exists() {
-        if let Err(e) = std::fs::remove_file(&output_file) {
-            let _ = progress_tx.send(CaptureProgress::Log(format!(
-                "⚠️  Failed to remove existing capture file: {}",
-                e
-            )));
-        } else {
-            let _ = progress_tx.send(CaptureProgress::Log(format!(
-                "🗑️  Removed existing capture file: {}",
-                output_file
-            )));
-        }
-    }
-
     // Pre-flight checks
     let _ = progress_tx.send(CaptureProgress::Log(format!(
         "Checking interface {}...",
@@ -316,10 +302,7 @@ pub async fn crack_hashcat_async(
     ));
 
     if !params.handshake_path.exists() {
-        let msg = format!(
-            "Handshake file not found: {}",
-            params.handshake_path.display()
-        );
+        let msg = "Handshake file not found".to_string();
         let _ = progress_tx.send(CrackProgress::Error(msg.clone()));
         return CrackProgress::Error(msg);
     }
@@ -327,7 +310,7 @@ pub async fn crack_hashcat_async(
     if !params.is_numeric {
         if let Some(ref wordlist_path) = params.wordlist_path {
             if !wordlist_path.exists() {
-                let msg = format!("Wordlist file not found: {}", wordlist_path.display());
+                let msg = "Wordlist file not found".to_string();
                 let _ = progress_tx.send(CrackProgress::Error(msg.clone()));
                 return CrackProgress::Error(msg);
             }

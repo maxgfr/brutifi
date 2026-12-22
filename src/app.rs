@@ -423,3 +423,153 @@ fn nav_button(label: &str, target: Screen, current: Screen) -> Element<'_, Messa
         .on_press(msg)
         .into()
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn offline_app() -> BruteforceApp {
+        BruteforceApp {
+            state_store: None,
+            screen: Screen::ScanCapture,
+            scan_capture_screen: ScanCaptureScreen::default(),
+            crack_screen: CrackScreen::default(),
+            is_root: false,
+            capture_state: None,
+            capture_progress_rx: None,
+            crack_state: None,
+            crack_progress_rx: None,
+        }
+    }
+
+    #[test]
+    fn navigating_does_not_replace_a_restored_document() {
+        let mut app = offline_app();
+        let mut state = PersistedState::default();
+        state.crack.handshake_path = "my-selection".into();
+        state.capture.output_file = "other-output".into();
+        app.apply_persisted_state(state);
+        let _ = app.update(Message::GoToCrack);
+        assert_eq!(app.crack_screen.handshake_path, "my-selection");
+    }
+
+    #[test]
+    fn leaving_the_view_or_editing_the_path_dismisses_the_secret() {
+        let mut app = offline_app();
+        let _ = app.update(Message::GoToCrack);
+        app.crack_screen.found_password = Some("private-test-value".into());
+        let _ = app.update(Message::GoToScanCapture);
+        assert!(app.crack_screen.found_password.is_none());
+        app.scan_capture_screen.last_saved_capture_path = Some("unrelated-file".into());
+        let _ = app.update(Message::GoToCrack);
+        assert!(app.crack_screen.found_password.is_none());
+        app.crack_screen.found_password = Some("private-test-value".into());
+        let _ = app.update(Message::HandshakePathChanged("new-selection".into()));
+        assert!(app.crack_screen.found_password.is_none());
+    }
+
+    #[test]
+    fn navigating_selects_a_capture_when_no_document_is_selected() {
+        let dir = tempfile::tempdir().unwrap();
+        let capture = dir.path().join("new-capture.pcap");
+        std::fs::write(&capture, b"capture").unwrap();
+        let mut app = offline_app();
+        app.scan_capture_screen.output_file = capture.display().to_string();
+        let _ = app.update(Message::GoToCrack);
+        assert_eq!(
+            app.crack_screen.handshake_path,
+            capture.display().to_string()
+        );
+    }
+
+    #[test]
+    fn completed_capture_selects_the_new_document() {
+        let mut app = offline_app();
+        app.scan_capture_screen.output_file = "new-capture".into();
+        app.crack_screen.handshake_path = "old-capture".into();
+        app.crack_screen.ssid = "old-ssid".into();
+
+        let _ = app.update(Message::CaptureProgress(
+            crate::workers::CaptureProgress::HandshakeComplete {
+                ssid: "new-ssid".into(),
+            },
+        ));
+        assert_eq!(app.crack_screen.handshake_path, "new-capture");
+        assert_eq!(app.crack_screen.ssid, "new-ssid");
+    }
+
+    #[test]
+    fn late_crack_results_are_ignored_after_leaving() {
+        let mut app = offline_app();
+        let _ = app.update(Message::GoToCrack);
+        let _ = app.update(Message::GoToScanCapture);
+        let _ = app.update(Message::CrackProgress(
+            crate::workers::CrackProgress::Found("private-test-value".into()),
+        ));
+        assert!(app.crack_screen.found_password.is_none());
+    }
+
+    #[test]
+    fn late_crack_results_are_ignored_after_cancelling_on_the_same_screen() {
+        let mut app = offline_app();
+        let _ = app.update(Message::GoToCrack);
+        app.crack_screen.is_cracking = true;
+        let _ = app.update(Message::HandshakePathChanged("new-selection".into()));
+        let _ = app.update(Message::CrackProgress(
+            crate::workers::CrackProgress::Found("private-test-value".into()),
+        ));
+        assert!(app.crack_screen.found_password.is_none());
+    }
+
+    #[test]
+    fn active_crack_results_are_accepted() {
+        let mut app = offline_app();
+        let _ = app.update(Message::GoToCrack);
+        app.crack_screen.is_cracking = true;
+        let _ = app.update(Message::CrackProgress(
+            crate::workers::CrackProgress::Found("private-test-value".into()),
+        ));
+        assert_eq!(
+            app.crack_screen.found_password.as_deref(),
+            Some("private-test-value")
+        );
+    }
+
+    #[test]
+    fn automatic_capture_rotation_preserves_the_previous_file() {
+        let mut screen = ScanCaptureScreen::default();
+        let previous = screen.output_file.clone();
+        std::fs::write(&previous, b"keep").unwrap();
+
+        assert!(screen.rotate_automatic_output_file());
+        assert_eq!(
+            screen.last_saved_capture_path.as_deref(),
+            Some(previous.as_str())
+        );
+        assert_ne!(screen.output_file, previous);
+        assert_eq!(std::fs::read(&previous).unwrap(), b"keep");
+        std::fs::remove_file(previous).unwrap();
+    }
+
+    #[test]
+    fn explicit_capture_destinations_are_not_rotated() {
+        let dir = tempfile::tempdir().unwrap();
+        let destination = dir.path().join("chosen.pcap");
+        std::fs::write(&destination, b"keep").unwrap();
+        let mut screen = ScanCaptureScreen {
+            output_file: destination.display().to_string(),
+            ..Default::default()
+        };
+
+        assert!(!screen.rotate_automatic_output_file());
+        assert_eq!(screen.output_file, destination.display().to_string());
+        assert_eq!(std::fs::read(destination).unwrap(), b"keep");
+    }
+
+    #[test]
+    fn default_capture_paths_are_unique() {
+        let first = ScanCaptureScreen::default().output_file;
+        let second = ScanCaptureScreen::default().output_file;
+        assert_ne!(first, second);
+    }
+}

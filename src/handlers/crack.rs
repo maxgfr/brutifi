@@ -9,15 +9,30 @@ use std::sync::Arc;
 
 use iced::{clipboard, Task};
 
-use crate::app::BruteforceApp;
+use crate::app::{BruteforceApp, Screen};
 use crate::messages::Message;
 use crate::screens::{CrackEngine, CrackMethod};
 use crate::workers::{self, CrackProgress, CrackState, NumericCrackParams, WordlistCrackParams};
 use crate::workers_optimized;
 
 impl BruteforceApp {
+    pub(crate) fn cancel_crack(&mut self) {
+        let was_cracking = self.crack_screen.is_cracking;
+        if let Some(ref state) = self.crack_state {
+            state.stop();
+        }
+        self.crack_state = None;
+        self.crack_progress_rx = None;
+        self.crack_screen.is_cracking = false;
+        if was_cracking {
+            self.crack_screen.status_message = "Stopped".into();
+        }
+    }
+
     /// Handle handshake path change
     pub fn handle_handshake_path_changed(&mut self, path: String) -> Task<Message> {
+        self.cancel_crack();
+        self.crack_screen.dismiss_private_result();
         self.crack_screen.handshake_path = path;
         self.persist_state();
         Task::none()
@@ -57,6 +72,8 @@ impl BruteforceApp {
 
     /// Handle wordlist path change
     pub fn handle_wordlist_path_changed(&mut self, path: String) -> Task<Message> {
+        self.cancel_crack();
+        self.crack_screen.dismiss_private_result();
         self.crack_screen.wordlist_path = path;
         self.persist_state();
         Task::none()
@@ -95,6 +112,8 @@ impl BruteforceApp {
     /// Handle handshake file selection
     pub fn handle_handshake_selected(&mut self, path: Option<PathBuf>) -> Task<Message> {
         if let Some(p) = path {
+            self.cancel_crack();
+            self.crack_screen.dismiss_private_result();
             self.crack_screen.handshake_path = p.display().to_string();
             self.add_crack_log("📁 Handshake file selected".to_string());
 
@@ -116,6 +135,8 @@ impl BruteforceApp {
     /// Handle wordlist file selection
     pub fn handle_wordlist_selected(&mut self, path: Option<PathBuf>) -> Task<Message> {
         if let Some(p) = path {
+            self.cancel_crack();
+            self.crack_screen.dismiss_private_result();
             self.crack_screen.wordlist_path = p.display().to_string();
             self.add_crack_log("📁 Wordlist file selected".to_string());
             self.persist_state();
@@ -128,10 +149,7 @@ impl BruteforceApp {
         // Validate handshake file exists
         let handshake_path = PathBuf::from(&self.crack_screen.handshake_path);
         if !handshake_path.exists() {
-            self.crack_screen.error_message = Some(format!(
-                "Handshake file not found: {}",
-                self.crack_screen.handshake_path
-            ));
+            self.crack_screen.error_message = Some("Handshake file not found".into());
             return Task::none();
         }
 
@@ -139,10 +157,7 @@ impl BruteforceApp {
         if self.crack_screen.method == CrackMethod::Wordlist {
             let wordlist_path = PathBuf::from(&self.crack_screen.wordlist_path);
             if !wordlist_path.exists() {
-                self.crack_screen.error_message = Some(format!(
-                    "Wordlist file not found: {}",
-                    self.crack_screen.wordlist_path
-                ));
+                self.crack_screen.error_message = Some("Wordlist file not found".into());
                 return Task::none();
             }
         }
@@ -182,19 +197,11 @@ impl BruteforceApp {
         self.crack_screen.log_messages.clear();
 
         // Add initial log messages
-        self.crack_screen.log_messages.push(format!(
-            "🚀 Starting crack for: {}",
-            self.crack_screen.handshake_path
-        ));
+        self.crack_screen.log_messages.push("Starting...".into());
         self.crack_screen.log_messages.push(format!(
             "📊 Engine: {:?} | Method: {:?}",
             self.crack_screen.engine, self.crack_screen.method
         ));
-        if !self.crack_screen.ssid.is_empty() {
-            self.crack_screen
-                .log_messages
-                .push(format!("📡 Target SSID: {}", self.crack_screen.ssid));
-        }
 
         let state = Arc::new(CrackState::new());
         self.crack_state = Some(state.clone());
@@ -310,6 +317,12 @@ impl BruteforceApp {
 
     /// Handle crack progress updates
     pub fn handle_crack_progress(&mut self, progress: CrackProgress) -> Task<Message> {
+        // A worker can finish after the user leaves the view. Do not store its
+        // result against a different document or reveal it on another screen.
+        if self.screen != Screen::Crack || !self.crack_screen.is_cracking {
+            return Task::none();
+        }
+
         match progress {
             CrackProgress::Started { total } => {
                 self.crack_screen.total_attempts = total;

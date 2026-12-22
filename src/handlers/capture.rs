@@ -4,7 +4,6 @@
  * Handles packet capture operations.
  */
 
-use std::fs;
 use std::path::PathBuf;
 use std::sync::Arc;
 
@@ -75,21 +74,49 @@ impl BruteforceApp {
     /// Save captured PCAP to selected location
     pub fn handle_save_captured_pcap(&mut self, path: Option<PathBuf>) -> Task<Message> {
         if let Some(dest) = path {
-            let src = PathBuf::from(&self.scan_capture_screen.output_file);
+            let output = PathBuf::from(&self.scan_capture_screen.output_file);
+            let saved = self
+                .scan_capture_screen
+                .last_saved_capture_path
+                .as_ref()
+                .map(|path| PathBuf::from(path.as_str()));
+            let src = if output.exists() {
+                output.clone()
+            } else if let Some(saved) = saved.filter(|path| path.exists()) {
+                saved
+            } else {
+                output
+            };
             if src.exists() {
-                if let Err(e) = fs::copy(&src, &dest) {
+                if let Err(e) = brutifi::output::NewOutput::copy_from(&src, &dest) {
                     self.scan_capture_screen.error_message =
                         Some(format!("Failed to save capture: {}", e));
                 } else {
+                    let captured_ssid = self
+                        .scan_capture_screen
+                        .target_network
+                        .as_ref()
+                        .map(|network| network.ssid.clone())
+                        .or_else(|| {
+                            brutifi::parse_cap_file(&dest, None)
+                                .ok()
+                                .map(|handshake| handshake.ssid)
+                        });
                     self.scan_capture_screen.last_saved_capture_path =
                         Some(dest.display().to_string());
+                    self.cancel_crack();
+                    self.crack_screen.dismiss_private_result();
+                    // An explicit save selects the new document; navigation will
+                    // never overwrite this choice with an older capture.
                     self.crack_screen.handshake_path = dest.display().to_string();
+                    if let Some(ssid) = captured_ssid {
+                        self.crack_screen.ssid = ssid;
+                    }
                     self.add_capture_log("✅ Capture saved".to_string());
                     self.persist_state();
                 }
             } else {
-                self.scan_capture_screen.error_message =
-                    Some(format!("Capture file not found: {}", src.display()));
+                self.scan_capture_screen.error_message = Some("Capture file not found".into());
             }
         }
         Task::none()
@@ -135,6 +162,10 @@ impl BruteforceApp {
                 return Task::none();
             }
         };
+
+        if self.scan_capture_screen.rotate_automatic_output_file() {
+            self.add_capture_log("📁 New capture destination selected".to_string());
+        }
 
         // Warn if WiFi is connected
         if let Some(ssid) = brutifi::wifi_connected_ssid() {
@@ -265,6 +296,17 @@ impl BruteforceApp {
 
                 let capture_type = self.scan_capture_screen.handshake_progress.capture_type();
                 self.add_capture_log(format!("✅ {} captured for '{}'", capture_type, ssid));
+                let completed_path = self.scan_capture_screen.output_file.clone();
+                if !completed_path.is_empty() {
+                    self.scan_capture_screen.last_saved_capture_path = Some(completed_path.clone());
+                    // A completed capture selects the new document so repeated
+                    // captures do not leave an older path selected. Changing tabs
+                    // alone never performs this replacement.
+                    self.cancel_crack();
+                    self.crack_screen.dismiss_private_result();
+                    self.crack_screen.handshake_path = completed_path;
+                    self.crack_screen.ssid = ssid.clone();
+                }
                 self.persist_state();
 
                 if self.is_root {
@@ -284,6 +326,9 @@ impl BruteforceApp {
                 output_file,
                 packets,
             } => {
+                if !output_file.is_empty() {
+                    self.scan_capture_screen.last_saved_capture_path = Some(output_file.clone());
+                }
                 self.scan_capture_screen.output_file = output_file;
                 self.scan_capture_screen.packets_captured = packets;
                 self.scan_capture_screen.is_capturing = false;

@@ -5,6 +5,10 @@
  * Shows network list on the left, capture panel on the right.
  */
 
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::time::{SystemTime, UNIX_EPOCH};
+
 use iced::widget::{
     button, column, container, horizontal_rule, horizontal_space, pick_list, row, scrollable,
     Column,
@@ -67,6 +71,43 @@ pub struct ScanCaptureScreen {
     pub selected_channel: Option<String>,
 }
 
+static CAPTURE_SEQUENCE: AtomicU64 = AtomicU64::new(0);
+
+fn default_output_file() -> String {
+    let sequence = CAPTURE_SEQUENCE.fetch_add(1, Ordering::Relaxed);
+    let timestamp = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_nanos();
+    std::env::temp_dir()
+        .join(format!(
+            "brutifi-capture-{}-{}-{}.pcap",
+            std::process::id(),
+            timestamp,
+            sequence
+        ))
+        .to_string_lossy()
+        .into_owned()
+}
+
+fn is_automatic_output_file(path: &Path) -> bool {
+    // Migrate the legacy shared default without ever deleting its contents.
+    if path == Path::new("/tmp/capture.pcap") {
+        return true;
+    }
+
+    let in_temp_dir = path
+        .parent()
+        .map(|parent| parent == std::env::temp_dir().as_path())
+        .unwrap_or(false);
+    let automatic_name = path
+        .file_name()
+        .and_then(|name| name.to_str())
+        .map(|name| name.starts_with("brutifi-capture-") && name.ends_with(".pcap"))
+        .unwrap_or(false);
+    in_temp_dir && automatic_name
+}
+
 impl Default for ScanCaptureScreen {
     fn default() -> Self {
         Self {
@@ -76,7 +117,7 @@ impl Default for ScanCaptureScreen {
             interface_list: Vec::new(),
             selected_interface: "en0".to_string(),
             target_network: None,
-            output_file: "/tmp/capture.pcap".to_string(),
+            output_file: default_output_file(),
             is_capturing: false,
             packets_captured: 0,
             handshake_progress: HandshakeProgress::default(),
@@ -91,6 +132,19 @@ impl Default for ScanCaptureScreen {
 }
 
 impl ScanCaptureScreen {
+    /// Keep the previous automatic capture available and choose a fresh destination.
+    /// Explicitly selected destinations are never rotated or overwritten.
+    pub(crate) fn rotate_automatic_output_file(&mut self) -> bool {
+        let current = PathBuf::from(&self.output_file);
+        if !current.exists() || !is_automatic_output_file(&current) {
+            return false;
+        }
+
+        self.last_saved_capture_path = Some(self.output_file.clone());
+        self.output_file = default_output_file();
+        true
+    }
+
     pub fn view(&self, is_root: bool) -> Element<'_, Message> {
         // Left panel: Network list
         let left_panel = self.view_network_list();

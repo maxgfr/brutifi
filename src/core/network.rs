@@ -371,12 +371,12 @@ pub fn capture_traffic(options: CaptureOptions) -> Result<Option<String>> {
     let channel = options.channel;
     let ssid = options.ssid;
     let bssid = options.bssid;
-    let output_file = options.output_file;
+    let output = crate::output::NewOutput::new(std::path::Path::new(options.output_file))?;
+    let output_file = output.path();
     let duration = options.duration;
     let no_deauth = options.no_deauth;
     println!("{}", "📡 Starting packet capture...");
     println!("Interface: {}", interface);
-    println!("Output: {}", output_file);
     if let Some(target) = ssid {
         println!("Target SSID: {}", target);
     }
@@ -902,22 +902,17 @@ pub fn capture_traffic(options: CaptureOptions) -> Result<Option<String>> {
         println!("\n{}", "🔍 Verifying captured handshake...");
 
         use crate::core::handshake::parse_cap_file;
-        match parse_cap_file(std::path::Path::new(output_file), None) {
+        match parse_cap_file(output_file, None) {
             Ok(handshake) => {
                 // Verify the captured SSID matches the target
                 if handshake.ssid != target_ssid {
-                    println!("⚠️  Wrong SSID captured: '{}'", handshake.ssid);
-                    println!("   Expected: '{}', but continuing capture...", target_ssid);
-
-                    // Delete the file and continue
-                    if let Err(e) = std::fs::remove_file(output_file) {
-                        println!("⚠️  Failed to delete file: {}", e);
-                    } else {
-                        println!("🗑️  Deleted '{}' (wrong SSID, continuing)", output_file);
-                    }
-
-                    // Don't return error - just continue capturing
-                    println!("🔄 Continuing capture for '{}'...\n", target_ssid);
+                    println!("⚠️  Network mismatch. Output discarded.");
+                    // Dropping the staging file never deletes a user-selected path.
+                    // Report the mismatch instead of letting the worker announce a
+                    // successful capture for a file that was deliberately discarded.
+                    return Err(anyhow!(
+                        "Captured handshake does not match the target network"
+                    ));
                 } else {
                     println!("✅ Handshake verified and ready to crack!");
                     println!("\nHandshake Details:");
@@ -950,6 +945,7 @@ pub fn capture_traffic(options: CaptureOptions) -> Result<Option<String>> {
         }
     }
 
+    output.commit()?;
     Ok(captured_ssid)
 }
 

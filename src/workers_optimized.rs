@@ -54,10 +54,7 @@ fn crack_wordlist_blocking(
     };
 
     // Load wordlist
-    let _ = progress_tx.send(CrackProgress::Log(format!(
-        "Loading wordlist from {}...",
-        params.wordlist_path.display()
-    )));
+    let _ = progress_tx.send(CrackProgress::Log("Loading wordlist...".into()));
     let file = match File::open(&params.wordlist_path) {
         Ok(f) => f,
         Err(e) => return CrackProgress::Error(format!("Failed to open wordlist: {}", e)),

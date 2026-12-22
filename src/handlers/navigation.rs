@@ -4,6 +4,8 @@
  * Handles screen navigation and related state transitions.
  */
 
+use std::path::Path;
+
 use iced::Task;
 
 use crate::app::{BruteforceApp, Screen};
@@ -12,6 +14,9 @@ use crate::messages::Message;
 impl BruteforceApp {
     /// Handle navigation to scan/capture screen
     pub fn handle_go_to_scan_capture(&mut self) -> Task<Message> {
+        self.cancel_crack();
+        self.crack_screen.dismiss_private_result();
+
         // Stop capture if currently capturing
         if self.scan_capture_screen.is_capturing {
             if let Some(ref state) = self.capture_state {
@@ -48,48 +53,46 @@ impl BruteforceApp {
             self.persist_state();
         }
 
-        if self.is_root {
-            let mut envs = Vec::new();
-            envs.push(("BRUTIFI_START_SCREEN", "crack".to_string()));
-            if !self.scan_capture_screen.output_file.is_empty() {
-                envs.push((
-                    "BRUTIFI_HANDSHAKE_PATH",
-                    self.scan_capture_screen.output_file.clone(),
-                ));
+        if self.screen != Screen::Crack {
+            self.crack_screen.dismiss_private_result();
+        }
+
+        // Fill only missing fields. Navigation must not replace a document the
+        // user restored or selected explicitly.
+        if self.crack_screen.handshake_path.is_empty() {
+            let output = self.scan_capture_screen.output_file.clone();
+            let saved = self.scan_capture_screen.last_saved_capture_path.clone();
+            let captured_path = if !output.is_empty() && Path::new(&output).exists() {
+                Some(output)
+            } else {
+                saved.filter(|path| !path.is_empty() && Path::new(path).exists())
+            };
+            if let Some(path) = captured_path {
+                self.crack_screen.handshake_path = path;
             }
-            if let Some(ref network) = self.scan_capture_screen.target_network {
+        }
+        if self.crack_screen.ssid.is_empty() {
+            if let Some(network) = self.scan_capture_screen.target_network.clone() {
                 if !network.ssid.is_empty() {
-                    envs.push(("BRUTIFI_SSID", network.ssid.clone()));
+                    self.crack_screen.ssid = network.ssid;
                 }
             }
-            if !self.crack_screen.wordlist_path.is_empty() {
-                envs.push((
-                    "BRUTIFI_WORDLIST_PATH",
-                    self.crack_screen.wordlist_path.clone(),
-                ));
-            }
+        }
 
-            if crate::relaunch_as_user(&envs) {
+        // The unprivileged relaunch restores this state instead of receiving
+        // private document paths and network names through environment variables.
+        self.persist_state();
+
+        // Navigation alone must not pass private paths and network names to
+        // another process.
+        if self.is_root {
+            if crate::relaunch_as_user(&[("BRUTIFI_START_SCREEN", "crack".into())]) {
                 std::process::exit(0);
             }
 
             self.crack_screen.error_message = Some(
                 "Failed to return to normal mode. Please restart the app manually.".to_string(),
             );
-        }
-
-        // Set handshake path from capture
-        if let Some(ref saved) = self.scan_capture_screen.last_saved_capture_path {
-            if !saved.is_empty() {
-                self.crack_screen.handshake_path = saved.clone();
-            }
-        } else if !self.scan_capture_screen.output_file.is_empty() {
-            self.crack_screen.handshake_path = self.scan_capture_screen.output_file.clone();
-        }
-
-        // Set SSID from captured network
-        if let Some(ref network) = self.scan_capture_screen.target_network {
-            self.crack_screen.ssid = network.ssid.clone();
         }
 
         // Only reset crack screen state if NOT currently cracking AND no results to show

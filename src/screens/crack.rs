@@ -104,6 +104,26 @@ impl Default for CrackScreen {
 }
 
 impl CrackScreen {
+    /// Stop showing a previous document's secret when its view is dismissed.
+    pub(crate) fn dismiss_private_result(&mut self) {
+        let had_result = self.found_password.take().is_some()
+            || self.password_not_found
+            || self.error_message.is_some()
+            || !self.log_messages.is_empty();
+
+        self.found_password = None;
+        self.password_not_found = false;
+        self.error_message = None;
+        self.log_messages.clear();
+        self.current_attempts = 0;
+        self.total_attempts = 0;
+        self.progress = 0.0;
+        self.rate = 0.0;
+        if had_result {
+            self.status_message = "Result dismissed".into();
+        }
+    }
+
     pub fn view(&self, is_root: bool) -> Element<'_, Message> {
         let title = text("Crack Password").size(28).color(colors::TEXT);
 

@@ -111,16 +111,22 @@ fn user_ids(username: &str) -> Option<(u32, u32)> {
     }
 }
 
+fn desktop_username() -> Option<String> {
+    ["SUDO_USER", "USER", "LOGNAME"]
+        .into_iter()
+        .filter_map(|key| env::var(key).ok())
+        .find(|name| !name.is_empty() && name.as_str() != "root")
+}
+
 pub(crate) fn relaunch_as_user(envs: &[(&'static str, String)]) -> bool {
     let exe = match env::current_exe() {
         Ok(path) => path,
         Err(_) => return false,
     };
 
-    let user = env::var("USER").unwrap_or_else(|_| "".to_string());
-    if user.is_empty() {
+    let Some(user) = desktop_username() else {
         return false;
-    }
+    };
 
     let (uid, gid) = match user_ids(&user) {
         Some(ids) => ids,
@@ -128,6 +134,10 @@ pub(crate) fn relaunch_as_user(envs: &[(&'static str, String)]) -> bool {
     };
 
     let mut cmd = Command::new(exe);
+    // A previous launch may have inherited private document selections.
+    cmd.env_remove("BRUTIFI_HANDSHAKE_PATH")
+        .env_remove("BRUTIFI_WORDLIST_PATH")
+        .env_remove("BRUTIFI_SSID");
     for (k, v) in envs {
         cmd.env(*k, v);
     }
