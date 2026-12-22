@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.3](https://github.com/maxgfr/brutifi/compare/v2.0.2...v2.0.3) (2026-12-22)
+
+
+### 🐛 Bug Fixes
+
+* crack PMKID captures with the native CPU engine ([1c67ab5](https://github.com/maxgfr/brutifi/commit/1c67ab5f71988935b3204e08d78c016b280ed8e6))
+
 ## [2.0.2](https://github.com/maxgfr/brutifi/compare/v2.0.1...v2.0.2) (2026-12-21)
 
 
