@@ -9,6 +9,8 @@
 
 **⚠️ EDUCATIONAL USE ONLY - UNAUTHORIZED ACCESS IS ILLEGAL ⚠️**
 
+**[Presentation website](https://brutifi.maxgfr.fr/)** — workflow, installation and authorized-use policy.
+
 A simple macOS desktop app for testing WiFi password security. Scan networks, capture handshakes, and crack passwords using CPU or GPU acceleration.
 
 ## ✨ Features

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brutifi.maxgfr.fr/sitemap.xml

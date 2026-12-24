@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T08:51:28.540Z",
+  "title": "Design System: BrutiFi",
+  "extensions": {
+    "colorMeta": {
+      "vellum": {
+        "role": "neutral-background",
+        "displayName": "Warm Vellum",
+        "canonical": "#f5f1e6",
+        "tonalRamp": [
+          "oklch(15% 0.004 90)",
+          "oklch(26% 0.009 90)",
+          "oklch(38% 0.013 90)",
+          "oklch(49% 0.015 90)",
+          "oklch(61% 0.015 90)",
+          "oklch(72% 0.013 90)",
+          "oklch(84% 0.009 90)",
+          "oklch(95% 0.004 90)"
+        ]
+      },
+      "stock": {
+        "role": "neutral-surface",
+        "displayName": "Survey Stock",
+        "canonical": "#e7e2d3",
+        "tonalRamp": [
+          "oklch(15% 0.005 92)",
+          "oklch(26% 0.012 92)",
+          "oklch(38% 0.017 92)",
+          "oklch(49% 0.02 92)",
+          "oklch(61% 0.02 92)",
+          "oklch(72% 0.017 92)",
+          "oklch(84% 0.012 92)",
+          "oklch(95% 0.005 92)"
+        ]
+      },
+      "petrol": {
+        "role": "primary",
+        "displayName": "Deep Petrol",
+        "canonical": "#173f35",
+        "tonalRamp": [
+          "oklch(15% 0.012 174)",
+          "oklch(26% 0.028 174)",
+          "oklch(38% 0.041 174)",
+          "oklch(49% 0.048 174)",
+          "oklch(61% 0.048 174)",
+          "oklch(72% 0.041 174)",
+          "oklch(84% 0.028 174)",
+          "oklch(95% 0.012 174)"
+        ]
+      },
+      "petrol-soft": {
+        "role": "primary-muted",
+        "displayName": "Muted Petrol",
+        "canonical": "#3a5a50",
+        "tonalRamp": [
+          "oklch(15% 0.01 173)",
+          "oklch(26% 0.024 173)",
+          "oklch(38% 0.034 173)",
+          "oklch(49% 0.04 173)",
+          "oklch(61% 0.04 173)",
+          "oklch(72% 0.034 173)",
+          "oklch(84% 0.024 173)",
+          "oklch(95% 0.01 173)"
+        ]
+      },
+      "orange": {
+        "role": "accent",
+        "displayName": "Survey Orange",
+        "canonical": "#d66a2c",
+        "tonalRamp": [
+          "oklch(15% 0.039 47)",
+          "oklch(26% 0.089 47)",
+          "oklch(38% 0.129 47)",
+          "oklch(49% 0.151 47)",
+          "oklch(61% 0.151 47)",
+          "oklch(72% 0.129 47)",
+          "oklch(84% 0.089 47)",
+          "oklch(95% 0.039 47)"
+        ]
+      },
+      "orange-deep": {
+        "role": "accent-deep",
+        "displayName": "Deep Orange",
+        "canonical": "#a9501d",
+        "tonalRamp": [
+          "oklch(15% 0.033 47)",
+          "oklch(26% 0.076 47)",
+          "oklch(38% 0.111 47)",
+          "oklch(49% 0.13 47)",
+          "oklch(61% 0.13 47)",
+          "oklch(72% 0.111 47)",
+          "oklch(84% 0.076 47)",
+          "oklch(95% 0.033 47)"
+        ]
+      },
+      "rule": {
+        "role": "hairline",
+        "displayName": "Petrol Hairline",
+        "canonical": "rgba(23, 63, 53, 0.24)",
+        "tonalRamp": [
+          "oklch(15% 0.004 132)",
+          "oklch(26% 0.009 132)",
+          "oklch(38% 0.013 132)",
+          "oklch(49% 0.015 132)",
+          "oklch(61% 0.015 132)",
+          "oklch(72% 0.013 132)",
+          "oklch(84% 0.009 132)",
+          "oklch(95% 0.004 132)"
+        ]
+      },
+      "sage": {
+        "role": "on-primary-muted",
+        "displayName": "Petrol Sage",
+        "canonical": "#bcd6c9",
+        "tonalRamp": [
+          "oklch(15% 0.008 164)",
+          "oklch(26% 0.019 164)",
+          "oklch(38% 0.028 164)",
+          "oklch(49% 0.032 164)",
+          "oklch(61% 0.032 164)",
+          "oklch(72% 0.028 164)",
+          "oklch(84% 0.019 164)",
+          "oklch(95% 0.008 164)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Wordmark and h1-h3 base: Oswald 700 condensed capitals at 1.04 line-height, -0.01em tracking."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2 at clamp(1.9rem, 4vw, 3rem) and page-head h1 at clamp(2.2rem, 6vw, 3.8rem), -0.02em tracking."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Spectral 400 prose at 1.0625rem/1.6 with oldstyle and proportional numerals; thesis and ledes in italic."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Oswald 700 uppercase micro-labels (0.68-0.95rem, 0.04-0.14em tracking): slabs, captions, step marks, terms, buttons; Oswald 500 for notes and footer nav."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Command blocks only: ui-monospace stack at 0.92rem/1.5, tab-size 2."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-survey",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only authored easing curve in the build: the survey ping expansion on synthetic stations."
+      },
+      {
+        "name": "duration-ping",
+        "value": "3.4s infinite, delays 1.1s and 2.2s",
+        "purpose": "One slow ping per synthetic station (scale 0.45 to 2.4, opacity 0.6 to 0); prefers-reduced-motion renders static rings at 0.4 opacity."
+      },
+      {
+        "name": "duration-skip-link",
+        "value": "0.18s ease",
+        "purpose": "Skip-link slide from top: -60px to 12px on focus; the transition is removed under prefers-reduced-motion."
+      },
+      {
+        "name": "state-swap",
+        "value": "instant, no transition",
+        "purpose": "Hover and focus-visible fill swaps on the action, slabs and copy button are immediate, like printed state changes; the build defines no :active style."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sheet-stack",
+        "value": "980px",
+        "purpose": "max-width: 980px stacks the sheet legend-first with a simplified map; min-width: 981px fixes the 392px legend over the full-bleed contour field."
+      },
+      {
+        "name": "methods-split",
+        "value": "760px",
+        "purpose": "min-width: 760px splits the methods frame into two columns divided by a 2px petrol rule."
+      },
+      {
+        "name": "rows-collapse",
+        "value": "620px",
+        "purpose": "max-width: 620px collapses survey-log and spec rows from their 112px/180px label columns to a single column."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action",
+      "kind": "button",
+      "refersTo": "action",
+      "description": "The one obvious next step (View Releases): orange field, petrol ink, 2px petrol border; inverts to petrol on hover/focus-visible; no separate active style is defined in the build.",
+      "html": "<a class=\"ds-action\" href=\"https://github.com/maxgfr/brutifi/releases\">View Releases</a>",
+      "css": ".ds-action {\n  display: block;\n  background: var(--orange, #d66a2c);\n  color: var(--petrol, #173f35);\n  border: 2px solid var(--petrol, #173f35);\n  border-radius: 0;\n  text-align: center;\n  text-decoration: none;\n  padding: 16px 20px;\n  font-family: var(--display, \"Oswald\", \"Arial Narrow\", system-ui, sans-serif);\n  font-weight: 700;\n  font-size: 1.25rem;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n}\n.ds-action:hover,\n.ds-action:focus-visible {\n  background: var(--petrol, #173f35);\n  color: var(--vellum, #f5f1e6);\n}\n.ds-action:active {\n  background: var(--orange, #d66a2c);\n  color: var(--petrol, #173f35);\n}\n.ds-action:focus-visible {\n  outline: 3px solid var(--orange, #d66a2c);\n  outline-offset: 3px;\n}"
+    },
+    {
+      "name": "Letterpress Slab",
+      "kind": "chip",
+      "refersTo": "slab",
+      "description": "Static structural label stamped in petrol: Oswald 700 uppercase at 0.78rem with 0.12em tracking on a petrol field with vellum ink.",
+      "html": "<span class=\"ds-slab\">Field map of authorized wireless testing</span>",
+      "css": ".ds-slab {\n  display: inline-block;\n  background: var(--petrol, #173f35);\n  color: var(--vellum, #f5f1e6);\n  border-radius: 0;\n  padding: 7px 12px;\n  font-family: var(--display, \"Oswald\", \"Arial Narrow\", system-ui, sans-serif);\n  font-weight: 700;\n  font-size: 0.78rem;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n  text-decoration: none;\n}"
+    },
+    {
+      "name": "Slab Link",
+      "kind": "nav",
+      "refersTo": "slab",
+      "description": "Navigation and pill-row variant of the slab; swaps to a deep-orange field with vellum ink on hover/focus-visible; no separate active style is defined in the build.",
+      "html": "<a class=\"ds-slab-link\" href=\"#workflow\">Workflow</a>",
+      "css": ".ds-slab-link {\n  display: inline-block;\n  background: var(--petrol, #173f35);\n  color: var(--vellum, #f5f1e6);\n  border-radius: 0;\n  padding: 7px 12px;\n  font-family: var(--display, \"Oswald\", \"Arial Narrow\", system-ui, sans-serif);\n  font-weight: 700;\n  font-size: 0.78rem;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n  text-decoration: none;\n}\n.ds-slab-link:hover,\n.ds-slab-link:focus-visible {\n  background: var(--orange-deep, #a9501d);\n  color: var(--vellum, #f5f1e6);\n}\n.ds-slab-link:active {\n  background: var(--petrol, #173f35);\n  color: var(--vellum, #f5f1e6);\n}\n.ds-slab-link:focus-visible {\n  outline: 3px solid var(--orange, #d66a2c);\n  outline-offset: 3px;\n}"
+    },
+    {
+      "name": "Copy Button",
+      "kind": "button",
+      "refersTo": "copy-button",
+      "description": "Progressive-enhancement button injected into command-block captions; inverts to petrol on hover/focus-visible and the scripted done state; no separate active style is defined in the build.",
+      "html": "<button class=\"ds-copy-btn\" type=\"button\">Copy</button>",
+      "css": ".ds-copy-btn {\n  font-family: var(--display, \"Oswald\", \"Arial Narrow\", system-ui, sans-serif);\n  font-weight: 700;\n  font-size: 0.68rem;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  background: var(--vellum, #f5f1e6);\n  color: var(--petrol, #173f35);\n  border: 1.5px solid var(--petrol, #173f35);\n  border-radius: 0;\n  padding: 4px 10px;\n  cursor: pointer;\n}\n.ds-copy-btn:hover,\n.ds-copy-btn:focus-visible {\n  background: var(--petrol, #173f35);\n  color: var(--vellum, #f5f1e6);\n}\n.ds-copy-btn:active {\n  background: var(--vellum, #f5f1e6);\n  color: var(--petrol, #173f35);\n}\n.ds-copy-btn[data-state=\"done\"] {\n  background: var(--petrol, #173f35);\n  color: var(--vellum, #f5f1e6);\n}\n.ds-copy-btn:focus-visible {\n  outline: 3px solid var(--orange, #d66a2c);\n  outline-offset: 3px;\n}"
+    },
+    {
+      "name": "Inline Text Link",
+      "kind": "custom",
+      "refersTo": "text-link",
+      "description": "Body-text link: petrol ink with a 2px orange underline at 0.18em offset; hover turns the underline petrol; no separate active style is defined in the build.",
+      "html": "<p class=\"ds-prose\">Read the <a class=\"ds-text-link\" href=\"/ethics/\">authorized-use policy</a> before testing.</p>",
+      "css": ".ds-prose {\n  font-family: var(--body, \"Spectral\", Georgia, \"Times New Roman\", serif);\n  font-size: 1.0625rem;\n  line-height: 1.6;\n  color: var(--petrol, #173f35);\n}\n.ds-text-link {\n  color: var(--petrol, #173f35);\n  text-decoration-color: var(--orange, #d66a2c);\n  text-underline-offset: 0.18em;\n  text-decoration-thickness: 2px;\n}\n.ds-text-link:hover {\n  text-decoration-color: var(--petrol, #173f35);\n}\n.ds-text-link:active {\n  text-decoration-color: var(--orange, #d66a2c);\n}\n.ds-text-link:focus-visible {\n  outline: 3px solid var(--orange, #d66a2c);\n  outline-offset: 3px;\n}"
+    },
+    {
+      "name": "Command Block",
+      "kind": "custom",
+      "refersTo": "command-block",
+      "description": "Stock field with a 1.5px petrol border; Oswald caption over a scrollable, focusable mono pre for build and install commands.",
+      "html": "<figure class=\"ds-cmd\">\n  <figcaption>Build from source with Rust</figcaption>\n  <pre tabindex=\"0\"><code>cargo build --release</code></pre>\n</figure>",
+      "css": ".ds-cmd {\n  margin: 0 0 18px;\n  border: 1.5px solid var(--petrol, #173f35);\n  border-radius: 0;\n  background: var(--stock, #e7e2d3);\n}\n.ds-cmd figcaption {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n  padding: 9px 14px;\n  border-bottom: 1.5px solid var(--petrol, #173f35);\n  font-family: var(--display, \"Oswald\", \"Arial Narrow\", system-ui, sans-serif);\n  font-weight: 700;\n  font-size: 0.74rem;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n}\n.ds-cmd pre {\n  margin: 0;\n  padding: 14px 16px;\n  overflow-x: auto;\n  font-family: ui-monospace, \"SF Mono\", \"Cascadia Mono\", Menlo, Consolas, monospace;\n  font-size: 0.92rem;\n  line-height: 1.5;\n  tab-size: 2;\n}\n.ds-cmd pre:focus-visible {\n  outline: 3px solid var(--orange, #d66a2c);\n  outline-offset: 3px;\n}"
+    },
+    {
+      "name": "Boundary Notice",
+      "kind": "custom",
+      "refersTo": "boundary",
+      "description": "The authorized-use boundary, bounded in orange: 2px orange border, led by an Oswald 700 strong; sits on the stock legend field (the build gives it no own background); prominent in the first viewport, preceding the action on desktop and following the action but preceding the layer key and map on mobile; no separate active style is defined for its link.",
+      "html": "<p class=\"ds-boundary\"><strong>Educational and authorized security testing only.</strong> Unauthorized access is illegal. Every point on this survey is synthetic. <a href=\"/ethics/\">Read the authorized-use policy</a>.</p>",
+      "css": ".ds-boundary {\n  margin: 0;\n  border: 2px solid var(--orange, #d66a2c);\n  border-radius: 0;\n  padding: 12px 14px;\n  color: var(--petrol, #173f35);\n  font-family: var(--body, \"Spectral\", Georgia, \"Times New Roman\", serif);\n  font-size: 0.95rem;\n  line-height: 1.45;\n}\n.ds-boundary strong {\n  font-family: var(--display, \"Oswald\", \"Arial Narrow\", system-ui, sans-serif);\n  font-weight: 700;\n  letter-spacing: 0.02em;\n}\n.ds-boundary a {\n  color: var(--petrol, #173f35);\n  text-decoration-color: var(--orange, #d66a2c);\n  text-underline-offset: 0.18em;\n  text-decoration-thickness: 2px;\n  white-space: nowrap;\n}\n.ds-boundary a:hover {\n  text-decoration-color: var(--petrol, #173f35);\n}\n.ds-boundary a:active {\n  text-decoration-color: var(--orange, #d66a2c);\n}\n.ds-boundary a:focus-visible {\n  outline: 3px solid var(--orange, #d66a2c);\n  outline-offset: 3px;\n}"
+    },
+    {
+      "name": "Callout Panel",
+      "kind": "card",
+      "refersTo": "callout",
+      "description": "Stock field with a 2px orange border for the authorized-use summary and closing calls to action; h2 in Oswald at 1.5rem, slab-link pills below.",
+      "html": "<div class=\"ds-callout\">\n  <h2>Authorized use only</h2>\n  <p>BrutiFi is for educational and authorized WPA/WPA2 security testing. Unauthorized access to networks you do not own or have written permission to test is a criminal offense.</p>\n</div>",
+      "css": ".ds-callout {\n  border: 2px solid var(--orange, #d66a2c);\n  border-radius: 0;\n  padding: 22px 24px;\n  background: var(--stock, #e7e2d3);\n  color: var(--petrol, #173f35);\n  font-family: var(--body, \"Spectral\", Georgia, \"Times New Roman\", serif);\n}\n.ds-callout h2 {\n  margin: 0 0 10px;\n  font-family: var(--display, \"Oswald\", \"Arial Narrow\", system-ui, sans-serif);\n  font-weight: 700;\n  font-size: 1.5rem;\n  line-height: 1.04;\n  letter-spacing: -0.01em;\n}\n.ds-callout p {\n  margin: 0 0 1.1em;\n}"
+    },
+    {
+      "name": "Survey Log",
+      "kind": "custom",
+      "refersTo": "survey-row",
+      "description": "The scan, capture, crack sequence as counter-numbered field rows: orange 01/02/03 numerals over 1.5px hairlines, a 112px label column beside h3 and prose.",
+      "html": "<ol class=\"ds-survey-log\">\n  <li>\n    <span class=\"ds-step-mark\">Scan</span>\n    <div>\n      <h3>Discover nearby networks</h3>\n      <p>Scan for WiFi networks with real-time discovery and channel detection.</p>\n    </div>\n  </li>\n  <li>\n    <span class=\"ds-step-mark\">Capture</span>\n    <div>\n      <h3>Capture to a PCAP file</h3>\n      <p>Writes a PMKID or 4-way handshake to a .pcap file for offline work.</p>\n    </div>\n  </li>\n</ol>",
+      "css": ".ds-survey-log {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n  counter-reset: ds-step;\n  border-top: 1.5px solid var(--rule, rgba(23, 63, 53, 0.24));\n  color: var(--petrol, #173f35);\n  font-family: var(--body, \"Spectral\", Georgia, \"Times New Roman\", serif);\n}\n.ds-survey-log > li {\n  counter-increment: ds-step;\n  display: grid;\n  grid-template-columns: 112px 1fr;\n  gap: 8px 28px;\n  padding: 22px 0;\n  border-bottom: 1.5px solid var(--rule, rgba(23, 63, 53, 0.24));\n}\n.ds-step-mark {\n  font-family: var(--display, \"Oswald\", \"Arial Narrow\", system-ui, sans-serif);\n  font-weight: 700;\n  font-size: 0.82rem;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n  color: var(--petrol-soft, #3a5a50);\n}\n.ds-step-mark::before {\n  content: \"0\" counter(ds-step);\n  display: block;\n  font-size: 2.4rem;\n  line-height: 1;\n  letter-spacing: 0;\n  color: var(--orange, #d66a2c);\n}\n.ds-survey-log h3 {\n  margin: 0 0 6px;\n  font-family: var(--display, \"Oswald\", \"Arial Narrow\", system-ui, sans-serif);\n  font-weight: 700;\n  font-size: 1.3rem;\n  line-height: 1.04;\n  letter-spacing: -0.01em;\n}\n.ds-survey-log p {\n  margin: 0;\n  max-width: 62ch;\n}"
+    },
+    {
+      "name": "Footer",
+      "kind": "custom",
+      "refersTo": "footer",
+      "description": "Petrol field with vellum ink: Oswald 500 uppercase nav and petrol-sage fine print; links keep the orange underline on the dark field, unlike body links; no separate active style is defined in the build.",
+      "html": "<footer class=\"ds-footer\">\n  <nav class=\"ds-footer-nav\">\n    <a href=\"https://github.com/maxgfr/brutifi/releases\">Releases</a>\n    <a href=\"https://github.com/maxgfr/brutifi\">GitHub</a>\n    <a href=\"/ethics/\">Authorized use</a>\n  </nav>\n  <p class=\"ds-footer-fine\">BrutiFi is a local, offline macOS application. This site uses no analytics, cookies or third-party runtime requests.</p>\n</footer>",
+      "css": ".ds-footer {\n  padding: 44px 24px;\n  background: var(--petrol, #173f35);\n  color: var(--vellum, #f5f1e6);\n  font-family: var(--body, \"Spectral\", Georgia, \"Times New Roman\", serif);\n}\n.ds-footer-nav {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 20px;\n  font-family: var(--display, \"Oswald\", \"Arial Narrow\", system-ui, sans-serif);\n  font-weight: 500;\n  font-size: 0.85rem;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n}\n.ds-footer a {\n  color: var(--vellum, #f5f1e6);\n  text-decoration-color: var(--orange, #d66a2c);\n  text-underline-offset: 0.18em;\n  text-decoration-thickness: 2px;\n}\n.ds-footer a:hover {\n  text-decoration-color: var(--orange, #d66a2c);\n}\n.ds-footer a:active {\n  text-decoration-color: var(--orange, #d66a2c);\n}\n.ds-footer a:focus-visible {\n  outline: 3px solid var(--orange, #d66a2c);\n  outline-offset: 3px;\n}\n.ds-footer-fine {\n  max-width: 70ch;\n  font-size: 0.9rem;\n  color: #bcd6c9;\n}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Radio-Survey Sheet",
+    "overview": "BrutiFi presents itself as one continuous radio-survey sheet rather than a stack of screens: a full-bleed contour field behind a fixed structural legend, built so that authorized wireless testing feels measured and legible. Every element behaves like printed cartography (contour lines, coordinate rules, letterpress legend slabs, labeled layers) instead of interface chrome, and the existing shield-and-lock mark anchors the sheet.\n\nThe palette is warm paper and ink. Vellum and survey stock carry the field, deep petrol carries all structure and text, and a single signal orange is reserved for action, boundary and survey marks. Type speaks in two voices: condensed Oswald capitals for structure, Spectral serif for field notes. Depth comes from tonal fields and hairline rules, never from shadows or gradients, and every map or product demonstration is labeled synthetic in visible text.\n\nConfirmed rejections, per the direction contract: neon hacking theatre and generic SaaS cards. The build carries no dark terminal panels, no glow effects and no rounded card grids, and the authorized-use boundary stays prominent in the first viewport.",
+    "keyCharacteristics": [
+      "One continuous sheet: full-bleed contour map behind a fixed 392px legend on desktop; legend and primary action first on mobile.",
+      "Warm paper palette: vellum #F5F1E6, survey stock #E7E2D3, deep petrol #173F35, signal orange #D66A2C.",
+      "Two type voices: Oswald 500/700 condensed capitals for structure; Spectral 400/600 serif with italics for field notes.",
+      "Flat letterpress construction: tonal fields, 1.5-3px structural rules, square corners, zero box-shadows.",
+      "Explicit states: PMKID, handshake and PCAP are labeled in text; every demonstration carries a visible synthetic label.",
+      "Orange is signal only: primary action, authorized-use boundary and callout borders, focus rings, link underlines, station marks and step numerals."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Orange appears only as a signal: the primary action, the authorized-use boundary and callout borders, focus rings, link underlines, station marks and step numerals. Every structural surface is petrol on vellum or stock. If orange is decorating, it is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Voice Rule",
+        "body": "Oswald speaks structure (headings, labels, slabs, buttons, captions); Spectral speaks notes (body, thesis, ledes, descriptions). Never set body copy in Oswald or labels in Spectral, and never add a third voice; monospace appears only inside command blocks.",
+        "section": "typography"
+      },
+      {
+        "name": "The Legend-First Rule",
+        "body": "On narrow screens the legend and the primary action come before the map; the survey never buries the action or the authorized-use boundary below the fold.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "Elevation is printed, not simulated: stack vellum, stock and petrol fields and divide them with 1.5-3px rules, never with shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Sheet Rule",
+        "body": "Interface surfaces are sharp rectangles; circles belong to the map and the mark, never to buttons, cards, inputs or panels.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Synthetic Label Rule",
+        "body": "Every map, station or product demonstration carries a visible synthetic label in text (station slabs, the map caption, the mobile tag); no demonstration is ever presented as real scanning or location data.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do set body text in Spectral 400 at 1.0625rem/1.6 with oldstyle and proportional numerals (\"onum\" 1, \"pnum\" 1), at the 68ch measure.",
+      "Do set headings, labels, slabs and buttons in Oswald 700 uppercase with 0.04-0.14em tracking.",
+      "Do reserve orange (#d66a2c) for the primary action, the authorized-use boundary and callout borders, focus rings, link underlines, station marks and step numerals.",
+      "Do give every focusable element the 3px orange focus-visible outline at 3px offset.",
+      "Do separate surfaces with tonal fields (vellum, stock, petrol) and 1.5-3px rules.",
+      "Do label every map or demonstration as synthetic in visible text, and keep the orange-bounded authorized-use notice prominent in the first viewport.",
+      "Do keep the legend and primary action ahead of the map on screens below 980px."
+    ],
+    "donts": [
+      "Don't add box-shadows, gradients or backdrop filters; depth is tonal fields and rules only.",
+      "Don't round UI corners; radius belongs only to station dots, ping rings, list markers and the brand mark asset.",
+      "Don't use orange beyond its signal roles, and never for body text or decorative fields.",
+      "Don't set body copy in Oswald or labels in Spectral; the two voices never swap.",
+      "Don't add kickers, eyebrows or tag labels above headings; facts live in the h2 and h3 headings and their ledes.",
+      "Don't present any map, station or capture state as real; every demonstration stays visibly labeled synthetic.",
+      "Don't center long passages or push prose past 68ch (ledes 60ch); the single centered element is the primary action label."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "e330f96b9af2a25584b1a11f2b880f4a84efaf53520980c8a146daca8a0e24c6"
+  }
+}

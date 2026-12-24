@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="BrutiFi — offline WPA/WPA2 security testing for macOS. A synthetic radio-survey sheet.">
+  <defs>
+    <style>
+      @font-face { font-family: "Oswald"; font-style: normal; font-weight: 500; src: url("fonts/oswald-latin.woff2") format("woff2"); }
+      @font-face { font-family: "Oswald"; font-style: normal; font-weight: 700; src: url("fonts/oswald-latin.woff2") format("woff2"); }
+      @font-face { font-family: "Spectral"; font-style: normal; font-weight: 400; src: url("fonts/spectral-400-latin.woff2") format("woff2"); }
+    </style>
+  </defs>
+  <rect width="1200" height="630" fill="#f5f1e6" />
+
+  <!-- contour field -->
+  <g fill="none" stroke="#173f35">
+    <path stroke-width="2" opacity="0.4" d="M460 560 C640 520 760 400 980 400 C1140 400 1230 480 1260 460" />
+    <path stroke-width="1.2" opacity="0.22" d="M460 500 C660 465 800 350 1010 350 C1160 350 1250 420 1260 408" />
+    <path stroke-width="1.2" opacity="0.22" d="M470 440 C680 410 840 300 1040 300 C1180 300 1250 360 1260 352" />
+    <path stroke-width="2" opacity="0.4" d="M490 380 C700 348 880 250 1070 250 C1190 250 1250 300 1260 296" />
+    <path stroke-width="1.2" opacity="0.22" d="M520 320 C720 298 900 215 1090 215 C1190 215 1250 250 1260 244" />
+    <path stroke-width="1.2" opacity="0.22" d="M470 150 C680 130 880 80 1070 96 C1200 108 1250 84 1260 100" />
+    <path stroke-width="2" opacity="0.4" d="M470 205 C690 183 900 118 1090 136 C1210 147 1255 120 1260 140" />
+  </g>
+
+  <!-- survey threads and synthetic stations -->
+  <path fill="none" stroke="#173f35" stroke-width="1.6" stroke-dasharray="2 6" opacity="0.6" d="M640 200 L860 360 L1080 260" />
+  <g stroke="#173f35" stroke-width="2">
+    <circle cx="640" cy="200" r="22" fill="none" stroke="#d66a2c" stroke-width="1.6" />
+    <circle cx="640" cy="200" r="7" fill="#d66a2c" />
+    <circle cx="860" cy="360" r="22" fill="none" stroke="#d66a2c" stroke-width="1.6" />
+    <circle cx="860" cy="360" r="7" fill="#d66a2c" />
+    <circle cx="1080" cy="260" r="22" fill="none" stroke="#d66a2c" stroke-width="1.6" />
+    <circle cx="1080" cy="260" r="7" fill="#d66a2c" />
+  </g>
+  <g font-family="Oswald, sans-serif" fill="#f5f1e6">
+    <rect x="666" y="168" width="250" height="20" fill="#173f35" />
+    <text x="674" y="183" font-size="12" letter-spacing="1.8">SYNTHETIC DEMONSTRATION</text>
+  </g>
+  <text x="1176" y="596" text-anchor="end" font-family="Oswald, sans-serif" font-size="14" letter-spacing="2" fill="#3a5a50">GRID REF · SHEET 01 · NO REAL LOCATION DATA</text>
+
+  <!-- structural legend panel -->
+  <rect x="0" y="0" width="470" height="630" fill="#e7e2d3" />
+  <rect x="470" y="0" width="4" height="630" fill="#173f35" />
+
+  <g transform="translate(64,80)">
+    <!-- mark -->
+    <g transform="scale(0.2)">
+      <rect x="40" y="40" width="432" height="432" rx="70" fill="#173f35" />
+      <circle cx="256" cy="256" r="150" fill="none" stroke="#d66a2c" stroke-width="18" />
+      <path d="M256 150 C210 164 184 200 184 244 C184 306 228 338 256 356 C284 338 328 306 328 244 C328 200 302 164 256 150Z" fill="#f5f1e6" />
+      <rect x="226" y="258" width="60" height="50" rx="9" fill="#173f35" />
+      <path d="M234 258 V236 A22 22 0 0 1 278 236 V258" fill="none" stroke="#173f35" stroke-width="11" />
+    </g>
+    <text x="120" y="78" font-family="Oswald, sans-serif" font-weight="700" font-size="64" letter-spacing="1" fill="#173f35">BrutiFi</text>
+  </g>
+
+  <text x="64" y="250" font-family="Oswald, sans-serif" font-weight="500" font-size="17" letter-spacing="3" fill="#3a5a50">RADIO SURVEY SHEET 01</text>
+
+  <g font-family="Oswald, sans-serif" font-weight="700" fill="#173f35" font-size="40">
+    <text x="64" y="312">OFFLINE WPA/WPA2</text>
+    <text x="64" y="360">SECURITY TESTING</text>
+    <text x="64" y="408" fill="#a9501d">FOR macOS</text>
+  </g>
+
+  <text x="64" y="470" font-family="Spectral, Georgia, serif" font-size="22" fill="#173f35">Scan · capture to PCAP · crack offline.</text>
+
+  <rect x="64" y="500" width="346" height="64" fill="none" stroke="#d66a2c" stroke-width="2" />
+  <text x="80" y="528" font-family="Oswald, sans-serif" font-weight="700" font-size="15" letter-spacing="0.5" fill="#173f35">EDUCATIONAL &amp; AUTHORIZED USE ONLY</text>
+  <text x="80" y="550" font-family="Spectral, Georgia, serif" font-size="14" fill="#173f35">Unauthorized access is illegal.</text>
+</svg>

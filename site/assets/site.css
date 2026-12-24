@@ -1,0 +1,857 @@
+/*! BrutiFi presentation site — Survey Sheet direction.
+    Warm vellum survey cartography: contour field, structural letterpress legend,
+    local Oswald display and Spectral body type. No third-party runtime requests. */
+
+/* -------- Local fonts (self-hosted WOFF2, see site/assets/fonts) -------- */
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/oswald-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/oswald-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/oswald-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/oswald-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/spectral-400-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/spectral-400-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/spectral-600-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/spectral-600-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/spectral-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/spectral-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/spectral-600-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/spectral-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ----------------------------- Tokens ----------------------------- */
+:root {
+  --vellum: #f5f1e6;
+  --stock: #e7e2d3;
+  --petrol: #173f35;
+  --petrol-soft: #3a5a50; /* muted ink, ~6.7:1 on vellum */
+  --orange: #d66a2c;
+  --orange-deep: #a9501d; /* hover/active fill */
+  --rule: rgba(23, 63, 53, 0.24);
+  --legend-w: 392px;
+  --measure: 68ch;
+  --display: "Oswald", "Arial Narrow", system-ui, sans-serif;
+  --body: "Spectral", Georgia, "Times New Roman", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-color: var(--petrol) var(--stock);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--vellum);
+  color: var(--petrol);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-feature-settings: "onum" 1, "pnum" 1;
+}
+
+::selection {
+  background: var(--petrol);
+  color: var(--vellum);
+}
+
+a {
+  color: var(--petrol);
+  text-decoration-color: var(--orange);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 2px;
+}
+a:hover {
+  text-decoration-color: var(--petrol);
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none; /* Skip-link target only, never a tab stop. */
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* ------------------------- Skip link ------------------------- */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 50;
+  background: var(--petrol);
+  color: var(--vellum);
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 10px 16px;
+  text-decoration: none;
+  transition: top 0.18s ease;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------------------- Letterpress utilities ---------------------- */
+.slab {
+  display: inline-block;
+  background: var(--petrol);
+  color: var(--vellum);
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  text-decoration: none;
+}
+.slab--link:hover,
+.slab--link:focus-visible {
+  background: var(--orange-deep);
+  color: var(--vellum);
+}
+
+/* ============================ HERO SHEET ============================ */
+.sheet {
+  position: relative;
+  background: var(--vellum);
+}
+
+.map {
+  position: relative;
+  display: block;
+  width: 100%;
+  background: var(--vellum);
+}
+.map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.map-mobile {
+  display: none;
+}
+
+.map-caption {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--petrol-soft);
+  padding: 10px 16px;
+  border-top: 1.5px solid var(--rule);
+}
+
+.legend {
+  background: var(--stock);
+  padding: 34px 32px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.legend .mark {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.legend .mark svg {
+  width: 46px;
+  height: 46px;
+  flex: none;
+}
+.legend .mark .wordmark {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.9rem;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.legend nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.thesis {
+  font-size: 1.22rem;
+  line-height: 1.38;
+  font-style: italic;
+  margin: 0;
+}
+
+.layerkey {
+  border-top: 1.5px solid var(--petrol);
+  padding-top: 16px;
+}
+.layerkey h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+.layerkey dl {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.layerkey .layer {
+  display: flex;
+  gap: 11px;
+  align-items: baseline;
+}
+.layerkey dt {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  min-width: 86px;
+}
+.layerkey dd {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.swatch {
+  width: 16px;
+  height: 11px;
+  border: 1px solid var(--petrol);
+  flex: none;
+}
+.swatch--petrol { background: var(--petrol); }
+.swatch--orange { background: var(--orange); }
+.swatch--stock { background: var(--stock); }
+
+.boundary {
+  border: 2px solid var(--orange);
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  margin: 0;
+}
+.boundary strong {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.boundary a {
+  white-space: nowrap;
+}
+
+/* Primary action — orange field, petrol ink (≥3:1 at display size) */
+.action {
+  display: block;
+  background: var(--orange);
+  color: var(--petrol);
+  border: 2px solid var(--petrol);
+  text-align: center;
+  text-decoration: none;
+  padding: 16px 20px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.action:hover,
+.action:focus-visible {
+  background: var(--petrol);
+  color: var(--vellum);
+}
+.action-note {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--petrol-soft);
+  margin: 10px 0 0;
+}
+.secondary-link {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+/* Mobile: legend and primary action first, then the simplified survey map */
+@media (max-width: 980px) {
+  .sheet {
+    display: flex;
+    flex-direction: column;
+  }
+  .legend {
+    order: 1;
+    gap: 16px;
+  }
+  .map {
+    order: 2;
+  }
+  .map > svg {
+    display: none;
+  }
+  .map-mobile {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    padding: 24px 20px;
+    background: var(--vellum);
+  }
+  .mobile-contours {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .mobile-contours path {
+    fill: none;
+    stroke: var(--petrol);
+    stroke-width: 1.2;
+    opacity: 0.22;
+  }
+  .map-mobile-tag,
+  .map-mobile-grid {
+    position: relative;
+    font-family: var(--display);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--petrol-soft);
+  }
+  .map-mobile-tag {
+    display: inline-block;
+    margin: 0 0 16px;
+    padding: 5px 8px;
+    background: var(--petrol);
+    color: var(--vellum);
+  }
+  .map-mobile ol {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .map-mobile li {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    padding: 12px 14px 12px 38px;
+    border: 1.5px solid var(--petrol);
+    background: rgba(245, 241, 230, 0.94);
+  }
+  .map-mobile li::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 18px;
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--petrol);
+    border-radius: 50%;
+    background: var(--orange);
+  }
+  .map-mobile li strong {
+    font-family: var(--display);
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .map-mobile li span {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .map-mobile-grid {
+    margin: 16px 0 0;
+  }
+  .legend .mark { order: 0; }
+  .legend > .slab { order: 1; }
+  .legend nav { order: 2; }
+  .legend .thesis { order: 3; }
+  .legend .action { order: 4; }
+  .legend .action-note { order: 5; }
+  .legend .boundary { order: 6; }
+  .legend .layerkey { order: 7; }
+  .legend .secondary-link { order: 8; }
+}
+
+/* Desktop: fixed structural legend over a full-bleed contour field */
+@media (min-width: 981px) {
+  .sheet {
+    min-height: 100vh;
+  }
+  .map {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    z-index: 0;
+  }
+  .map svg {
+    height: 100%;
+    object-fit: cover;
+  }
+  .map-caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background: var(--vellum);
+    border-left: 1.5px solid var(--rule);
+  }
+  .legend {
+    position: relative;
+    z-index: 1;
+    width: var(--legend-w);
+    min-height: 100vh;
+    border-right: 3px solid var(--petrol);
+    justify-content: flex-start;
+  }
+  .legend .action {
+    margin-top: auto;
+  }
+}
+
+/* ============================ CONTENT ============================ */
+.content {
+  padding: 72px 24px 96px;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.prose {
+  max-width: var(--measure);
+}
+.prose p {
+  margin: 0 0 1.1em;
+}
+
+.section + .section {
+  margin-top: 76px;
+}
+.section > h2 {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+.section > .lede {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--petrol-soft);
+  max-width: 60ch;
+  margin: 0 0 28px;
+}
+.section-head-rule {
+  border: 0;
+  border-top: 2px solid var(--petrol);
+  margin: 0 0 24px;
+}
+
+/* Survey log — the scan → capture → crack sequence as field rows */
+.survey-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+  border-top: 1.5px solid var(--rule);
+}
+.survey-log > li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 8px 28px;
+  padding: 22px 0;
+  border-bottom: 1.5px solid var(--rule);
+}
+.survey-log .step-mark {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  color: var(--petrol-soft);
+}
+.survey-log .step-mark::before {
+  content: "0" counter(step);
+  display: block;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--orange);
+  letter-spacing: 0;
+}
+.survey-log h3 {
+  font-size: 1.3rem;
+  margin: 0 0 6px;
+}
+.survey-log p {
+  margin: 0;
+  max-width: 62ch;
+}
+
+/* Methods — two field descriptions, not a nested card grid */
+.methods {
+  display: grid;
+  gap: 0;
+  border: 2px solid var(--petrol);
+}
+.methods > article {
+  padding: 26px 28px;
+}
+.methods > article + article {
+  border-top: 2px solid var(--petrol);
+}
+.methods h3 {
+  font-size: 1.35rem;
+  margin: 0 0 4px;
+}
+.methods p {
+  margin: 0;
+  max-width: 62ch;
+}
+@media (min-width: 760px) {
+  .methods {
+    grid-template-columns: 1fr 1fr;
+  }
+  .methods > article + article {
+    border-top: 0;
+    border-left: 2px solid var(--petrol);
+  }
+}
+
+/* Engines / modes — definition rows */
+.spec {
+  display: grid;
+  gap: 0;
+  border-top: 1.5px solid var(--rule);
+}
+.spec > div {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 8px 28px;
+  padding: 20px 0;
+  border-bottom: 1.5px solid var(--rule);
+}
+.spec dt {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+.spec dd {
+  margin: 0;
+  max-width: 60ch;
+}
+@media (max-width: 620px) {
+  .survey-log > li,
+  .spec > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+/* Code / commands */
+.cmd {
+  margin: 0 0 18px;
+  border: 1.5px solid var(--petrol);
+  background: var(--stock);
+}
+.cmd figcaption {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  padding: 9px 14px;
+  border-bottom: 1.5px solid var(--petrol);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.cmd pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  tab-size: 2;
+}
+.cmd code {
+  font-family: inherit;
+}
+.copy-btn {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  background: var(--vellum);
+  color: var(--petrol);
+  border: 1.5px solid var(--petrol);
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.copy-btn:hover,
+.copy-btn:focus-visible {
+  background: var(--petrol);
+  color: var(--vellum);
+}
+.copy-btn[data-state="done"] {
+  background: var(--petrol);
+  color: var(--vellum);
+}
+
+/* Prominent boundary callout on content pages */
+.callout {
+  border: 2px solid var(--orange);
+  padding: 22px 24px;
+  background: var(--stock);
+}
+.callout h2 {
+  font-size: 1.5rem;
+  margin: 0 0 10px;
+}
+.callout ul {
+  margin: 10px 0 0;
+  padding-left: 1.2em;
+}
+.callout li {
+  margin: 0 0 6px;
+  max-width: 62ch;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+/* ------------------------------ Footer ------------------------------ */
+.site-footer {
+  background: var(--petrol);
+  color: var(--vellum);
+  padding: 44px 24px;
+}
+.site-footer .wrap {
+  display: grid;
+  gap: 18px;
+}
+.site-footer a {
+  color: var(--vellum);
+  text-decoration-color: var(--orange);
+}
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+.site-footer .fine {
+  font-size: 0.9rem;
+  color: #bcd6c9; /* sage tinted from the petrol hue, ~8:1 on petrol */
+  max-width: 70ch;
+}
+
+/* Simple centered layout used by /ethics/ and 404 intros */
+.page-head {
+  border-bottom: 2px solid var(--petrol);
+  padding: 56px 24px 30px;
+  background: var(--stock);
+}
+.page-head .wrap {
+  display: grid;
+  gap: 14px;
+}
+.crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  color: var(--petrol-soft);
+}
+.crumb a {
+  color: var(--petrol);
+}
+.crumb [aria-current] {
+  color: var(--petrol-soft);
+}
+.page-head h1 {
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.page-head p {
+  font-size: 1.2rem;
+  font-style: italic;
+  max-width: 60ch;
+  margin: 0;
+}
+
+.notfound-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.notfound-page .content {
+  flex: 1;
+}
+.notfound {
+  text-align: left;
+}
+
+/* --------------------------- Motion moment --------------------------- */
+/* Authored moment: synthetic stations emit one slow survey ping.
+   No-JS default and reduced-motion both show static, readable rings. */
+.ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: survey-ping 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.ping--delay-1 { animation-delay: 1.1s; }
+.ping--delay-2 { animation-delay: 2.2s; }
+@keyframes survey-ping {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.45);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ping {
+    animation: none;
+    opacity: 0.4;
+    transform: none;
+  }
+  .skip-link {
+    transition: none;
+  }
+}

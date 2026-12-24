@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BrutiFi: Offline WPA/WPA2 security testing for macOS</title>
+    <meta
+      name="description"
+      content="BrutiFi is a local, offline macOS app for educational and authorized WPA/WPA2 testing: scan, capture a PMKID or 4-way handshake to PCAP, then crack it with a native CPU or optional Hashcat GPU engine.">
+    <link rel="canonical" href="https://brutifi.maxgfr.fr/">
+    <meta name="theme-color" content="#173f35">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BrutiFi">
+    <meta property="og:locale" content="en">
+    <meta property="og:title" content="BrutiFi: Offline WPA/WPA2 security testing for macOS">
+    <meta
+      property="og:description"
+      content="A measured radio-survey of authorized wireless testing: scan, capture to PCAP, and crack offline with a native CPU or optional Hashcat GPU engine.">
+    <meta property="og:url" content="https://brutifi.maxgfr.fr/">
+    <meta property="og:image" content="https://brutifi.maxgfr.fr/assets/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="BrutiFi radio-survey sheet with the shield-and-lock mark and an authorized-use notice.">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BrutiFi: Offline WPA/WPA2 security testing for macOS">
+    <meta
+      name="twitter:description"
+      content="A measured radio-survey of authorized wireless testing: scan, capture to PCAP, and crack offline on macOS.">
+    <meta name="twitter:image" content="https://brutifi.maxgfr.fr/assets/og.png">
+
+    <link rel="icon" href="/assets/brutifi-mark.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/brutifi-icon.png">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/oswald-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/spectral-400-latin.woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/site.css">
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "BrutiFi",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "macOS",
+        "url": "https://brutifi.maxgfr.fr/",
+        "downloadUrl": "https://github.com/maxgfr/brutifi/releases",
+        "softwareLicense": "https://opensource.org/licenses/MIT",
+        "description": "Local, offline macOS desktop application for educational and authorized WPA/WPA2 security testing. Scans networks, captures PMKID or 4-way handshakes to PCAP, and cracks offline with a native CPU or optional Hashcat GPU engine."
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="sheet">
+      <div class="map">
+        <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Synthetic survey diagram of three labeled stations: a PMKID capture, a 4-way handshake capture, and a PCAP crack handoff. No real location data.">
+          <rect width="1200" height="760" fill="#f5f1e6" />
+          <g fill="none" stroke="#173f35">
+            <path stroke-width="1.6" opacity="0.4" d="M-20 640 C180 580 320 440 560 440 C820 440 960 560 1220 520" />
+            <path stroke-width="1" opacity="0.22" d="M-20 580 C180 530 340 400 600 400 C840 400 980 500 1220 465" />
+            <path stroke-width="1" opacity="0.22" d="M-20 520 C200 480 380 360 620 360 C840 360 1000 440 1220 410" />
+            <path stroke-width="1.6" opacity="0.4" d="M-20 460 C220 428 420 325 640 325 C860 325 1020 385 1220 358" />
+            <path stroke-width="1" opacity="0.22" d="M-20 400 C260 378 470 295 680 295 C880 295 1040 335 1220 310" />
+            <path stroke-width="1" opacity="0.22" d="M-20 210 C220 190 460 125 720 145 C960 162 1080 120 1220 145" />
+            <path stroke-width="1.6" opacity="0.4" d="M-20 270 C220 248 480 178 740 200 C980 218 1100 176 1220 202" />
+            <path stroke-width="1" opacity="0.22" d="M-20 330 C240 308 500 240 760 262 C1000 278 1120 238 1220 262" />
+          </g>
+
+          <!-- survey threads between synthetic stations -->
+          <path fill="none" stroke="#173f35" stroke-width="1.5" stroke-dasharray="2 6" opacity="0.6" d="M420 230 L640 420 L960 300" />
+
+          <!-- Station A — PMKID -->
+          <circle class="ping" cx="420" cy="230" r="22" fill="none" stroke="#d66a2c" stroke-width="1.6" />
+          <circle cx="420" cy="230" r="21" fill="none" stroke="#d66a2c" stroke-width="1.4" opacity="0.55" />
+          <circle cx="420" cy="230" r="7" fill="#d66a2c" stroke="#173f35" stroke-width="2" />
+          <g transform="translate(420,230)" font-family="Oswald, sans-serif" fill="#173f35">
+            <rect x="18" y="-44" width="214" height="20" fill="#173f35" />
+            <text x="26" y="-30" font-size="11" letter-spacing="1.6" fill="#f5f1e6">SYNTHETIC DEMONSTRATION</text>
+            <text x="18" y="-6" font-size="18" font-weight="700" letter-spacing="1.2">STATION A · PMKID</text>
+            <text x="18" y="16" font-size="13" font-family="Spectral, serif">Capture state — clientless beacon read</text>
+          </g>
+
+          <!-- Station B — 4-way handshake -->
+          <circle class="ping ping--delay-1" cx="640" cy="420" r="22" fill="none" stroke="#d66a2c" stroke-width="1.6" />
+          <circle cx="640" cy="420" r="21" fill="none" stroke="#d66a2c" stroke-width="1.4" opacity="0.55" />
+          <circle cx="640" cy="420" r="7" fill="#d66a2c" stroke="#173f35" stroke-width="2" />
+          <g transform="translate(640,420)" font-family="Oswald, sans-serif" fill="#173f35">
+            <rect x="18" y="-44" width="214" height="20" fill="#173f35" />
+            <text x="26" y="-30" font-size="11" letter-spacing="1.6" fill="#f5f1e6">SYNTHETIC DEMONSTRATION</text>
+            <text x="18" y="-6" font-size="18" font-weight="700" letter-spacing="1.2">STATION B · HANDSHAKE</text>
+            <text x="18" y="16" font-size="13" font-family="Spectral, serif">Capture state — M1 + M2 EAPOL frames</text>
+          </g>
+
+          <!-- Station C — PCAP crack handoff -->
+          <circle class="ping ping--delay-2" cx="960" cy="300" r="22" fill="none" stroke="#d66a2c" stroke-width="1.6" />
+          <circle cx="960" cy="300" r="21" fill="none" stroke="#d66a2c" stroke-width="1.4" opacity="0.55" />
+          <circle cx="960" cy="300" r="7" fill="#d66a2c" stroke="#173f35" stroke-width="2" />
+          <g transform="translate(960,300)" font-family="Oswald, sans-serif" fill="#173f35">
+            <rect x="-232" y="-44" width="214" height="20" fill="#173f35" />
+            <text x="-224" y="-30" font-size="11" letter-spacing="1.6" fill="#f5f1e6">SYNTHETIC DEMONSTRATION</text>
+            <text x="-232" y="-6" font-size="18" font-weight="700" letter-spacing="1.2">STATION C · .PCAP</text>
+            <text x="-232" y="16" font-size="13" font-family="Spectral, serif">Capture state — offline crack handoff</text>
+          </g>
+
+          <text x="1180" y="720" text-anchor="end" font-family="Oswald, sans-serif" font-size="12" letter-spacing="1.8" fill="#3a5a50">GRID REF · SHEET 01 · NO REAL LOCATION DATA</text>
+        </svg>
+        <div class="map-mobile">
+          <svg class="mobile-contours" viewBox="0 0 390 420" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M-20 70 C80 30 200 120 410 55" />
+            <path d="M-20 130 C100 85 230 175 410 110" />
+            <path d="M-20 200 C90 150 250 250 410 180" />
+            <path d="M-20 275 C120 220 260 320 410 250" />
+            <path d="M-20 350 C100 300 260 390 410 330" />
+          </svg>
+          <p class="map-mobile-tag">Synthetic demonstration</p>
+          <ol>
+            <li><strong>Station A · PMKID</strong><span>Clientless beacon read</span></li>
+            <li><strong>Station B · Handshake</strong><span>M1 + M2 EAPOL frames</span></li>
+            <li><strong>Station C · PCAP</strong><span>Offline crack handoff</span></li>
+          </ol>
+          <p class="map-mobile-grid">Grid ref · no real location data</p>
+        </div>
+        <p class="map-caption">Synthetic demonstration — no real scanning or location data.</p>
+      </div>
+
+      <div class="legend">
+        <div class="mark">
+          <svg viewBox="0 0 512 512" role="img" aria-label="BrutiFi shield-and-lock mark">
+            <rect x="40" y="40" width="432" height="432" rx="70" fill="#173f35" />
+            <circle cx="256" cy="256" r="150" fill="none" stroke="#d66a2c" stroke-width="18" />
+            <path d="M256 150 C210 164 184 200 184 244 C184 306 228 338 256 356 C284 338 328 306 328 244 C328 200 302 164 256 150Z" fill="#f5f1e6" />
+            <rect x="226" y="258" width="60" height="50" rx="9" fill="#173f35" />
+            <path d="M234 258 V236 A22 22 0 0 1 278 236 V258" fill="none" stroke="#173f35" stroke-width="11" />
+          </svg>
+          <h1 class="wordmark">BrutiFi</h1>
+        </div>
+
+        <span class="slab">Field map of authorized wireless testing</span>
+
+        <nav aria-label="Sections">
+          <a class="slab slab--link" href="#workflow">Workflow</a>
+          <a class="slab slab--link" href="#methods">Methods</a>
+          <a class="slab slab--link" href="#engines">Engines</a>
+          <a class="slab slab--link" href="#install">Install</a>
+        </nav>
+
+        <p class="thesis">A field map that turns WPA/WPA2 testing into a careful, measured survey. Not hacking theatre.</p>
+
+        <div class="layerkey">
+          <h2>Labeled survey layers</h2>
+          <dl>
+            <div class="layer">
+              <dt><span class="swatch swatch--petrol"></span>Scan</dt>
+              <dd>Network discovery with channel detection.</dd>
+            </div>
+            <div class="layer">
+              <dt><span class="swatch swatch--orange"></span>Capture</dt>
+              <dd>PMKID or 4-way handshake written to a <code>.pcap</code> file.</dd>
+            </div>
+            <div class="layer">
+              <dt><span class="swatch swatch--stock"></span>Crack</dt>
+              <dd>Native CPU or optional Hashcat GPU engine, fully offline.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <p class="boundary">
+          <strong>Educational and authorized security testing only.</strong>
+          Unauthorized access is illegal. Every point on this survey is synthetic.
+          <a href="/ethics/">Read the authorized-use policy</a>.
+        </p>
+
+        <a class="action" href="https://github.com/maxgfr/brutifi/releases">View Releases</a>
+        <p class="action-note">macOS DMG · published on GitHub · or build from source</p>
+        <p class="secondary-link"><a href="https://github.com/maxgfr/brutifi">Source on GitHub →</a></p>
+      </div>
+    </header>
+
+    <main id="main" class="content" tabindex="-1">
+      <div class="wrap">
+        <section class="section" id="workflow" aria-labelledby="workflow-h">
+          <hr class="section-head-rule">
+          <h2 id="workflow-h">Scan, capture, crack</h2>
+          <p class="lede">Scan and capture produce a PCAP file; cracking runs offline against that file. Nothing leaves the machine.</p>
+          <ol class="survey-log">
+            <li>
+              <span class="step-mark">Scan</span>
+              <div>
+                <h3>Discover nearby networks</h3>
+                <p>Scan for WiFi networks with real-time discovery and channel detection, then select a target you are authorized to test.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-mark">Capture</span>
+              <div>
+                <h3>Capture to a PCAP file</h3>
+                <p>BrutiFi captures either a clientless PMKID from beacon frames or a 4-way handshake (M1 + M2 EAPOL frames) and writes it to a <code>.pcap</code> file for offline work.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-mark">Crack</span>
+              <div>
+                <h3>Crack offline from the capture</h3>
+                <p>Run a numeric or wordlist attack against the capture using the native CPU engine or the optional Hashcat GPU engine, with live speed, attempts and ETA. No data is transmitted.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="section" id="methods" aria-labelledby="methods-h">
+          <hr class="section-head-rule">
+          <h2 id="methods-h">Two capture methods</h2>
+          <p class="lede">Both methods produce a PCAP file that is cracked offline afterwards.</p>
+          <div class="methods">
+            <article>
+              <h3>Clientless PMKID</h3>
+              <p>Extracts a PMKID from the RSN information element in beacon frames. No connected client devices are required, which makes it faster and quieter to capture.</p>
+            </article>
+            <article>
+              <h3>4-way handshake with client reconnection</h3>
+              <p>Captures the M1 (ANonce) and M2 (SNonce + MIC) EAPOL frames exchanged when a client reconnects to the access point. This is the traditional WPA/WPA2 capture.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="engines" aria-labelledby="engines-h">
+          <hr class="section-head-rule">
+          <h2 id="engines-h">Engines and crack modes</h2>
+          <p class="lede">Choose how the offline crack runs. The CPU engine works everywhere; the GPU engine is optional.</p>
+          <dl class="spec">
+            <div>
+              <dt>Native CPU</dt>
+              <dd>A custom PBKDF2 implementation parallelised across cores with Rayon. The README reports roughly 10K–100K passwords per second; treat that as the project's own figure, not an independent benchmark.</dd>
+            </div>
+            <div>
+              <dt>Hashcat GPU</dt>
+              <dd>Optional integration with automatic device detection. The README describes it as 10–100× faster than the CPU engine; it requires <code>brew install hashcat hcxtools</code>.</dd>
+            </div>
+            <div>
+              <dt>Numeric mode</dt>
+              <dd>Brute-forces numeric PIN-style passwords (documented for 8–12 digit ranges).</dd>
+            </div>
+            <div>
+              <dt>Wordlist mode</dt>
+              <dd>Tests passwords from a wordlist file, such as <code>rockyou.txt</code> or a custom list.</dd>
+            </div>
+            <div>
+              <dt>Offline</dt>
+              <dd>Cracking runs entirely against the local PCAP. BrutiFi has no account, no telemetry and makes no third-party network requests.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="section" id="install" aria-labelledby="install-h">
+          <hr class="section-head-rule">
+          <h2 id="install-h">Install BrutiFi</h2>
+          <p class="lede">Download a DMG from the releases page, or build it from source with Rust.</p>
+          <div class="prose">
+            <p>
+              The primary path is the
+              <a href="https://github.com/maxgfr/brutifi/releases">GitHub releases page</a>, where macOS DMGs are published for Apple Silicon and Intel. Open the DMG and drag <strong>BrutiFi.app</strong> to Applications. Not every release carries download assets. Pick the latest release that does.
+            </p>
+          </div>
+
+          <figure class="cmd">
+            <figcaption>Remove the quarantine flag after a GitHub download</figcaption>
+            <pre tabindex="0"><code>xattr -dr com.apple.quarantine /Applications/BrutiFi.app</code></pre>
+          </figure>
+
+          <figure class="cmd">
+            <figcaption>Build from source with Rust</figcaption>
+            <pre tabindex="0"><code>git clone https://github.com/maxgfr/brutifi.git
+cd brutifi
+cargo build --release
+./target/release/brutifi</code></pre>
+          </figure>
+
+          <figure class="cmd">
+            <figcaption>Optional: enable the Hashcat GPU engine</figcaption>
+            <pre tabindex="0"><code>brew install hashcat hcxtools</code></pre>
+          </figure>
+
+          <p class="prose">Launching the app prompts for an administrator password so it can capture packets on macOS.</p>
+        </section>
+
+        <section class="section" id="use" aria-labelledby="use-h">
+          <hr class="section-head-rule">
+          <div class="callout">
+            <h2 id="use-h">Authorized use only</h2>
+            <p>BrutiFi is for educational and authorized WPA/WPA2 security testing. Unauthorized access to networks you do not own or have written permission to test is a criminal offense.</p>
+            <ul>
+              <li>Test your own WiFi network.</li>
+              <li>Carry out authorized penetration testing with written permission.</li>
+              <li>Use it for security research and education.</li>
+            </ul>
+            <div class="pill-row">
+              <a class="slab slab--link" href="/ethics/">Authorized-use policy</a>
+              <a class="slab slab--link" href="https://github.com/maxgfr/brutifi">Repository</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <nav aria-label="Footer">
+          <a href="https://github.com/maxgfr/brutifi/releases">Releases</a>
+          <a href="https://github.com/maxgfr/brutifi">GitHub</a>
+          <a href="/ethics/">Authorized use</a>
+          <a href="https://github.com/maxgfr/brutifi/blob/main/LICENSE">MIT license</a>
+        </nav>
+        <p class="fine">BrutiFi is a local, offline macOS application. This site uses no analytics, cookies or third-party runtime requests. All survey diagrams are synthetic and imply no real scanning or location data.</p>
+      </div>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+  </body>
+</html>
