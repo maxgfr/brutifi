@@ -156,6 +156,13 @@ a:hover {
   outline-offset: 3px;
 }
 
+/* The light brown header and notice need a darker focus ring. */
+.skip-link:focus-visible,
+.page-head :focus-visible,
+.callout :focus-visible {
+  outline-color: var(--orange-deep);
+}
+
 main:focus {
   outline: none; /* Skip-link target only, never a tab stop. */
 }
@@ -179,7 +186,10 @@ svg {
 .skip-link {
   position: absolute;
   left: 12px;
-  top: -60px;
+  top: 0;
+  max-width: calc(100% - 24px);
+  transform: translateY(-100%);
+  overflow-wrap: anywhere;
   z-index: 50;
   background: var(--petrol);
   color: var(--vellum);
@@ -188,10 +198,10 @@ svg {
   letter-spacing: 0.08em;
   padding: 10px 16px;
   text-decoration: none;
-  transition: top 0.18s ease;
+  transition: transform 0.18s ease;
 }
 .skip-link:focus {
-  top: 12px;
+  transform: translateY(12px);
 }
 
 /* ---------------------- Letterpress utilities ---------------------- */
@@ -533,6 +543,7 @@ svg {
 }
 .prose {
   max-width: var(--measure);
+  overflow-wrap: anywhere;
 }
 .prose p {
   margin: 0 0 1.1em;
@@ -776,6 +787,7 @@ svg {
   border-bottom: 2px solid var(--petrol);
   padding: 56px 24px 30px;
   background: var(--stock);
+  overflow-wrap: anywhere;
 }
 .page-head .wrap {
   display: grid;
