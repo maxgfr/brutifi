@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.4](https://github.com/maxgfr/brutifi/compare/v2.0.3...v2.0.4) (2026-12-24)
+
+
+### 🐛 Bug Fixes
+
+* harden capture output and preserve crack workflow ([5ce2f6f](https://github.com/maxgfr/brutifi/commit/5ce2f6fac4e9cc073b05b28feb34532047f15120))
+
 ## [2.0.3](https://github.com/maxgfr/brutifi/compare/v2.0.2...v2.0.3) (2026-12-22)
 
 
